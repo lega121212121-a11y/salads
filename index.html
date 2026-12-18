@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Корейские салаты в Воронеже — прайс-лист и предзаказ</title>
+  <meta name="description" content="Корейские салаты и соленья в Воронеже. Цены за 100 грамм. Предзаказ за 3–12 часов через техподдержку в мессенджере MAX или по телефону. Киоски: ул. 9 Января, рынок Моисеева, ул. Танеева." />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --text: #1f1f1f;
+      --muted: #5f5b55;
+      --accent: #c83228;
+      --accent-dark: #a3221a;
+      --max-btn: #2563eb;
+      --orange: #f97316;
+      --orange-dark: #ea580c;
+      --border: #e8e1d7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+    header { background: #1d1a18; color: #fff; padding: 14px 0; position: sticky; top: 0; z-index: 20; }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .logo { font-size: 20px; font-weight: 700; letter-spacing: 0.3px; }
+    .logo span { color: #ff6b5b; }
+    .nav-links a { color: #e5e0d8; text-decoration: none; margin-left: 16px; font-size: 14px; }
+    .nav-links a:hover { color: #fff; }
+    .hero { padding: 40px 0 32px; background: linear-gradient(135deg, #fff5ee 0%, #f5ebe0 100%); border-bottom: 1px solid var(--border); }
+    .badge { display: inline-block; background: #fde4df; color: var(--accent); font-weight: 600; font-size: 13px; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
+    h1 { font-size: 32px; line-height: 1.2; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 17px; max-width: 680px; margin-bottom: 24px; }
+    .cta-group { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; border: none; transition: 0.2s; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-max { background: var(--max-btn); color: #fff; }
+    .btn-max:hover { opacity: 0.92; }
+    section { padding: 34px 0; }
+    h2 { font-size: 24px; margin-bottom: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+    .card h3 { font-size: 18px; margin-bottom: 8px; color: var(--accent); }
+    .card p { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+    .hours { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; background: #f3efe8; padding: 4px 10px; border-radius: 6px; }
+    .price-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .search-input { max-width: 300px; width: 100%; padding: 10px 14px; border: 1px solid #d5cdc2; border-radius: 10px; font-size: 14px; background: #fff; }
+    .price-list-wrap { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+    .price-row { display: flex; justify-content: space-between; align-items: center; padding: 13px 18px; border-bottom: 1px solid #f0ebe3; gap: 12px; }
+    .price-row:last-child { border-bottom: none; }
+    .price-row:hover { background: #fcfaf7; }
+    .item-info { display: flex; flex-direction: column; }
+    .item-name { font-weight: 600; font-size: 16px; }
+    .item-unit { font-size: 12px; color: var(--muted); }
+    .item-controls { display: flex; align-items: center; gap: 14px; }
+    .item-price { font-weight: 700; font-size: 16px; color: var(--accent); min-width: 72px; text-align: right; }
+    .qty-box { display: inline-flex; align-items: center; background: #f5f1ea; border-radius: 8px; padding: 2px; }
+    .qty-btn { width: 30px; height: 30px; border: none; background: #fff; border-radius: 6px; font-weight: 700; font-size: 16px; cursor: pointer; color: var(--text); }
+    .qty-btn:hover { background: #eee8de; }
+    .qty-val { min-width: 56px; text-align: center; font-size: 13px; font-weight: 600; }
+
+    .notice-box {
+      background: #fff7ed;
+      border: 2px solid #fdba74;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .notice-title { font-weight: 700; font-size: 16px; color: #9a3412; }
+    .notice-text { font-size: 14px; color: #7c2d12; }
+
+    .order-box { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    .summary-bar { background: #fff8f5; border: 1px solid #f3d6cf; border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .summary-total { font-size: 18px; font-weight: 700; color: var(--accent); }
+    .clear-btn { background: none; border: 1px solid #d5cdc2; border-radius: 6px; padding: 5px 10px; font-size: 12px; cursor: pointer; color: var(--muted); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    select, input, textarea { width: 100%; padding: 10px 12px; border: 1px solid #d5cdc2; border-radius: 8px; font-size: 14px; font-family: inherit; }
+    textarea { resize: vertical; min-height: 110px; background: #fcfbfa; }
+    .order-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+    footer { background: #1d1a18; color: #b8b2a8; padding: 24px 0 80px; font-size: 13px; margin-top: 20px; }
+
+    .support-fab { position: fixed; right: 20px; bottom: 20px; z-index: 999; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .support-label { background: #1d1a18; color: #fff; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); white-space: nowrap; transition: transform 0.2s ease; }
+    .support-circle { width: 60px; height: 60px; border-radius: 50%; background: var(--orange); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(249, 115, 22, 0.45); transition: background 0.2s ease, transform 0.2s ease; flex-shrink: 0; animation: pulseRing 2.4s infinite; }
+    .support-fab:hover .support-circle { background: var(--orange-dark); transform: scale(1.06); }
+    .support-fab:hover .support-label { transform: translateX(-2px); }
+
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(24px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(249, 115, 22, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+    }
+    .hero .badge { opacity: 0; animation: fadeSlideUp 0.6s ease-out 0.05s forwards; }
+    .hero h1 { opacity: 0; animation: fadeSlideUp 0.65s ease-out 0.18s forwards; }
+    .hero p { opacity: 0; animation: fadeSlideUp 0.65s ease-out 0.32s forwards; }
+    .hero .cta-group { opacity: 0; animation: fadeSlideUp 0.65s ease-out 0.46s forwards; }
+
+    @media (max-width: 540px) {
+      .price-row { flex-direction: column; align-items: flex-start; }
+      .item-controls { width: 100%; justify-content: space-between; }
+      .support-fab { right: 14px; bottom: 14px; }
+      .support-circle { width: 56px; height: 56px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="logo">Корейские <span>салаты</span></div>
+      <nav class="nav-links">
+        <a href="#how">Как заказать</a>
+        <a href="#price">Прайс-лист</a>
+        <a href="#order-form">Оформить заказ</a>
+        <a href="#kiosks">Киоски</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="badge">Только Воронеж • Свежее приготовление под заказ</div>
+      <h1>Настоящие корейские салаты к вашему столу</h1>
+      <p>Готовим традиционные корейские закуски, грибы и соленья. Оформите предзаказ в мессенджере MAX или по телефону за 3–12 часов — мы приготовим всё свежее к нужному времени, и вы заберёте заказ в удобном киоске без очереди.</p>
+      <div class="cta-group">
+        <a href="https://max.ru" target="_blank" rel="noopener" class="btn btn-max">Написать техподдержке в MAX</a>
+        <a href="tel:+79525474360" class="btn btn-primary">Позвонить: +7 952 547-43-60</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="container">
+      <h2>Как работает предзаказ</h2>
+      <div class="grid-3">
+        <div class="card"><h3>1. Выбор салатов</h3><p>Отметьте нужные позиции и вес в прайс-листе ниже — список покупок сформируется автоматически.</p></div>
+        <div class="card"><h3>2. Напишите техподдержке в MAX</h3><p>Нажмите кнопку перехода в мессенджер MAX за 3–12 часов до визита и отправьте готовый текст заказа.</p></div>
+        <div class="card"><h3>3. Самовывоз в Воронеже</h3><p>Подходите в выбранный киоск к согласованному времени и забираете свежий заказ.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="price">
+    <div class="container">
+      <div class="price-header">
+        <div>
+          <h2 style="margin-bottom: 4px;">Прайс-лист (цена за 100 грамм)</h2>
