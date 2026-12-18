@@ -6,7 +6,18 @@
   <title>Корейские салаты в Воронеже — прайс-лист и предзаказ</title>
   <meta name="description" content="Корейские салаты и соленья в Воронеже. Цены за 100 грамм. Предзаказ за 3–12 часов через техподдержку в мессенджере MAX или по телефону. Киоски: ул. 9 Января, рынок Моисеева, ул. Танеева." />
   <style>
-    :root { --bg: #faf7f2; --card: #ffffff; --text: #1f1f1f; --muted: #5f5b55; --accent: #c83228; --accent-dark: #a3221a; --max-btn: #2563eb; --orange: #f97316; --orange-dark: #ea580c; --border: #e8e1d7; }
+    :root {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --text: #1f1f1f;
+      --muted: #5f5b55;
+      --accent: #c83228;
+      --accent-dark: #a3221a;
+      --max-btn: #2563eb;
+      --orange: #f97316;
+      --orange-dark: #ea580c;
+      --border: #e8e1d7;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
     .container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
@@ -48,9 +59,20 @@
     .qty-btn { width: 30px; height: 30px; border: none; background: #fff; border-radius: 6px; font-weight: 700; font-size: 16px; cursor: pointer; color: var(--text); }
     .qty-btn:hover { background: #eee8de; }
     .qty-val { min-width: 56px; text-align: center; font-size: 13px; font-weight: 600; }
-    .notice-box { background: #fff7ed; border: 2px solid #fdba74; border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 10px; }
+
+    .notice-box {
+      background: #fff7ed;
+      border: 2px solid #fdba74;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
     .notice-title { font-weight: 700; font-size: 16px; color: #9a3412; }
     .notice-text { font-size: 14px; color: #7c2d12; }
+
     .order-box { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
     .summary-bar { background: #fff8f5; border: 1px solid #f3d6cf; border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .summary-total { font-size: 18px; font-weight: 700; color: var(--accent); }
@@ -62,10 +84,33 @@
     .order-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
     .note { font-size: 13px; color: var(--muted); margin-top: 10px; }
     footer { background: #1d1a18; color: #b8b2a8; padding: 24px 0 80px; font-size: 13px; margin-top: 20px; }
+
     .support-fab { position: fixed; right: 20px; bottom: 20px; z-index: 999; display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .support-label { background: #1d1a18; color: #fff; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); white-space: nowrap; }
-    .support-circle { width: 60px; height: 60px; border-radius: 50%; background: var(--orange); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(249, 115, 22, 0.45); flex-shrink: 0; }
-    @media (max-width: 540px) { .price-row { flex-direction: column; align-items: flex-start; } .item-controls { width: 100%; justify-content: space-between; } }
+    .support-label { background: #1d1a18; color: #fff; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); white-space: nowrap; transition: transform 0.2s ease; }
+    .support-circle { width: 60px; height: 60px; border-radius: 50%; background: var(--orange); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(249, 115, 22, 0.45); transition: background 0.2s ease, transform 0.2s ease; flex-shrink: 0; animation: pulseRing 2.4s infinite; }
+    .support-fab:hover .support-circle { background: var(--orange-dark); transform: scale(1.06); }
+    .support-fab:hover .support-label { transform: translateX(-2px); }
+
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(24px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(249, 115, 22, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+    }
+    .hero .badge { opacity: 0; animation: fadeSlideUp 0.6s ease-out 0.05s forwards; }
+    .hero h1 { opacity: 0; animation: fadeSlideUp 0.65s ease-out 0.18s forwards; }
+    .hero p { opacity: 0; animation: fadeSlideUp 0.65s ease-out 0.32s forwards; }
+    .hero .cta-group { opacity: 0; animation: fadeSlideUp 0.65s ease-out 0.46s forwards; }
+
+    @media (max-width: 540px) {
+      .price-row { flex-direction: column; align-items: flex-start; }
+      .item-controls { width: 100%; justify-content: space-between; }
+      .support-fab { right: 14px; bottom: 14px; }
+      .support-circle { width: 56px; height: 56px; }
+    }
   </style>
 </head>
 <body>
@@ -80,6 +125,7 @@
       </nav>
     </div>
   </header>
+
   <section class="hero">
     <div class="container">
       <div class="badge">Только Воронеж • Свежее приготовление под заказ</div>
@@ -91,6 +137,7 @@
       </div>
     </div>
   </section>
+
   <section id="how">
     <div class="container">
       <h2>Как работает предзаказ</h2>
@@ -101,6 +148,7 @@
       </div>
     </div>
   </section>
+
   <section id="price">
     <div class="container">
       <div class="price-header">
@@ -113,15 +161,168 @@
       <div class="price-list-wrap" id="menu-container"></div>
     </div>
   </section>
+
   <section id="order-form">
     <div class="container">
       <h2>Оформление предзаказа</h2>
+
       <div class="notice-box">
         <div class="notice-title">Важно перед оформлением заказа:</div>
-        <div class="notice-text">Чтобы мы начали готовить заказ, <strong>обязательно напишите техподдержке в мессенджер MAX</strong> (нажмите синюю кнопку <strong>MAX</strong> ниже или оранжевый кружок в правом нижнем углу). После нажатия вас перекинет в профиль в MAX, а готовый список ваших покупок уже будет скопирован — просто вставьте его в чат и отправьте!</div>
-        <div><button type="button" class="btn btn-max" onclick="copyAndOpenMax()">Написать техподдержке в MAX</button></div>
+        <div class="notice-text">
+          Чтобы мы начали готовить заказ, <strong>обязательно напишите техподдержке в мессенджер MAX</strong> (нажмите синюю кнопку <strong>MAX</strong> ниже или оранжевый кружок в правом нижнем углу). После нажатия вас перекинет в профиль в MAX, а готовый список ваших покупок уже будет скопирован — просто вставьте его в чат и отправьте!
+        </div>
+        <div>
+          <button type="button" class="btn btn-max" onclick="copyAndOpenMax()">Написать техподдержке в MAX</button>
+        </div>
       </div>
+
       <div class="order-box">
         <div class="summary-bar">
+          <div><span>Выбрано позиций: <strong id="total-weight">0 г</strong></span> • <span class="summary-total">Итого: <span id="total-sum">0</span> ₽</span></div>
+          <button type="button" class="clear-btn" onclick="clearCart()">Очистить выбор</button>
+        </div>
 
-          
+        <div class="form-grid">
+          <div>
+            <label for="kiosk">Где удобнее забрать?</label>
+            <select id="kiosk" onchange="updateOrderBox()">
+              <option value="ул. 9 Января (рынок рядом со шк. № 57, киоск 9)">ул. 9 Января (рынок у шк. № 57, киоск 9)</option>
+              <option value="Рынок Моисеева">Рынок Моисеева</option>
+              <option value="ул. Танеева (рынок, киоск 3)">ул. Танеева (рынок, киоск 3)</option>
+            </select>
+          </div>
+          <div>
+            <label for="time">Когда планируете забрать? (за 3–12 ч)</label>
+            <input type="text" id="time" placeholder="Например: сегодня к 18:00" oninput="updateOrderBox()" />
+          </div>
+        </div>
+
+        <div>
+          <label for="items">Готовый текст заказа (что хочет купить покупатель — скопируется при нажатии на кнопку MAX):</label>
+          <textarea id="items" placeholder="Выберите салаты в прайс-листе выше — здесь появится готовое сообщение для отправки в MAX..."></textarea>
+        </div>
+
+        <div class="order-actions">
+          <button type="button" class="btn btn-max" onclick="copyAndOpenMax()">Скопировать заказ и перейти в MAX</button>
+          <a href="tel:+79525474360" class="btn btn-primary">Позвонить: +7 952 547-43-60</a>
+        </div>
+        <p class="note" id="copy-status">Нажмите кнопку MAX — текст заказа скопируется, и откроется чат с техподдержкой.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kiosks">
+    <div class="container">
+      <h2>Наши киоски в Воронеже</h2>
+      <div class="grid-3">
+        <div class="card"><h3>Киоск № 9 — ул. 9 Января</h3><p>г. Воронеж, ул. 9 Января, рынок рядом со школой № 57, киоск 9</p><span class="hours">Ежедневно: 8:00 – 19:00</span></div>
+        <div class="card"><h3>Киоск — Рынок Моисеева</h3><p>г. Воронеж, рынок Моисеева</p><span class="hours">Ежедневно: 8:00 – 19:00</span></div>
+        <div class="card"><h3>Киоск № 3 — ул. Танеева</h3><p>г. Воронеж, ул. Танеева, рынок, киоск 3</p><span class="hours">Ежедневно: 8:00 – 19:00</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container"><p>Корейские салаты • г. Воронеж • Телефон: +7 952 547-43-60 • Предзаказ за 3–12 часов</p></div>
+  </footer>
+
+  <a href="https://max.ru" target="_blank" rel="noopener" class="support-fab" onclick="copyOrderSilent()" title="Техподдержка в мессенджере MAX">
+    <span class="support-label">Техподдержка (MAX)</span>
+    <span class="support-circle">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+    </span>
+  </a>
+
+  <script>
+    const MAX_CHAT_URL = 'https://max.ru';
+    const menuItems = [
+      { id: 1, name: "Грузди", price: 150 }, { id: 2, name: "Опята", price: 150 },
+      { id: 3, name: "Маслята", price: 150 }, { id: 4, name: "Шампиньоны", price: 150 },
+      { id: 5, name: "Гребешки", price: 150 }, { id: 6, name: "Кораллы", price: 150 },
+      { id: 7, name: "Кукуруза", price: 150 }, { id: 8, name: "Цветная капуста", price: 120 },
+      { id: 9, name: "Брокколи", price: 120 }, { id: 10, name: "Баклажаны вяленые", price: 65 },
+      { id: 11, name: "Баклажаны хе", price: 80 }, { id: 12, name: "Баклажаны с грибами", price: 100 },
+      { id: 13, name: "Кабачки", price: 100 }, { id: 14, name: "Спаржа", price: 95 },
+      { id: 15, name: "Фунчоза", price: 50 }, { id: 16, name: "Морковь", price: 70 },
+      { id: 17, name: "Помидоры", price: 100 }, { id: 18, name: "Огурцы битые", price: 100 },
+      { id: 19, name: "Огурцы бочковые", price: 35 }, { id: 20, name: "Капуста кислая", price: 35 },
+      { id: 21, name: "Капуста сладкая", price: 35 }, { id: 22, name: "Морская капуста", price: 70 },
+      { id: 23, name: "Морская капуста «Витамин»", price: 70 }, { id: 24, name: "Помидоры бочковые", price: 35 }
+    ];
+    const cart = {};
+
+    function renderMenu() {
+      const query = document.getElementById('search').value.toLowerCase().trim();
+      const container = document.getElementById('menu-container');
+      const filtered = menuItems.filter(item => item.name.toLowerCase().includes(query));
+      if (filtered.length === 0) {
+        container.innerHTML = '<div style="padding: 20px; text-align: center; color: #5f5b55;">Ничего не найдено</div>';
+        return;
+      }
+      container.innerHTML = filtered.map(item => {
+        const count = cart[item.id] || 0;
+        return `<div class="price-row"><div class="item-info"><span class="item-name">${item.name}</span><span class="item-unit">за 100 грамм</span></div><div class="item-controls"><span class="item-price">${item.price} ₽</span><div class="qty-box"><button type="button" class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button><span class="qty-val">${count * 100} г</span><button type="button" class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button></div></div></div>`;
+      }).join('');
+    }
+
+    function changeQty(id, delta) {
+      const next = Math.max(0, (cart[id] || 0) + delta);
+      if (next === 0) delete cart[id]; else cart[id] = next;
+      renderMenu();
+      updateOrderBox();
+    }
+
+    function clearCart() {
+      for (const k in cart) delete cart[k];
+      renderMenu();
+      updateOrderBox();
+    }
+
+    function buildFullOrderText() {
+      const kiosk = document.getElementById('kiosk').value;
+      const time = document.getElementById('time').value.trim() || 'не указано';
+      let g = 0, r = 0, lines = [];
+      menuItems.forEach(item => {
+        const c = cart[item.id];
+        if (c > 0) {
+          g += c * 100;
+          r += c * item.price;
+          lines.push(`• ${item.name} — ${c * 100} г (${c * item.price} ₽)`);
+        }
+      });
+      if (lines.length === 0) return '';
+      return `Здравствуйте! Хочу сделать предзаказ корейских салатов:\n• Киоск: ${kiosk}\n• Время получения: ${time}\n• Состав заказа:\n${lines.join('\n')}\n• Общий вес: ${g} г\n• Итого: ${r} ₽`;
+    }
+
+    function updateOrderBox() {
+      let g = 0, r = 0;
+      menuItems.forEach(item => {
+        const c = cart[item.id];
+        if (c > 0) { g += c * 100; r += c * item.price; }
+      });
+      document.getElementById('total-weight').textContent = `${g} г`;
+      document.getElementById('total-sum').textContent = r;
+      document.getElementById('items').value = buildFullOrderText();
+    }
+
+    function copyOrderSilent() {
+      const text = document.getElementById('items').value.trim();
+      if (text && navigator.clipboard) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+    }
+
+    function copyAndOpenMax() {
+      const text = document.getElementById('items').value.trim();
+      if (text && navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+          document.getElementById('copy-status').textContent = 'Текст заказа скопирован! Вставьте его в сообщение техподдержке в MAX.';
+        }).catch(() => {});
+      }
+      window.open(MAX_CHAT_URL, '_blank');
+    }
+
+    renderMenu();
+  </script>
+</body>
+</html>
