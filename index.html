@@ -6,18 +6,7 @@
   <title>Корейские салаты в Воронеже — прайс-лист и предзаказ</title>
   <meta name="description" content="Корейские салаты и соленья в Воронеже. Цены за 100 грамм. Предзаказ за 3–12 часов через техподдержку в мессенджере MAX или по телефону. Киоски: ул. 9 Января, рынок Моисеева, ул. Танеева." />
   <style>
-    :root {
-      --bg: #faf7f2;
-      --card: #ffffff;
-      --text: #1f1f1f;
-      --muted: #5f5b55;
-      --accent: #c83228;
-      --accent-dark: #a3221a;
-      --max-btn: #2563eb;
-      --orange: #f97316;
-      --orange-dark: #ea580c;
-      --border: #e8e1d7;
-    }
+    :root { --bg: #faf7f2; --card: #ffffff; --text: #1f1f1f; --muted: #5f5b55; --accent: #c83228; --accent-dark: #a3221a; --max-btn: #2563eb; --orange: #f97316; --orange-dark: #ea580c; --border: #e8e1d7; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
     .container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
@@ -59,20 +48,9 @@
     .qty-btn { width: 30px; height: 30px; border: none; background: #fff; border-radius: 6px; font-weight: 700; font-size: 16px; cursor: pointer; color: var(--text); }
     .qty-btn:hover { background: #eee8de; }
     .qty-val { min-width: 56px; text-align: center; font-size: 13px; font-weight: 600; }
-
-    .notice-box {
-      background: #fff7ed;
-      border: 2px solid #fdba74;
-      border-radius: 12px;
-      padding: 16px 18px;
-      margin-bottom: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .notice-box { background: #fff7ed; border: 2px solid #fdba74; border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 10px; }
     .notice-title { font-weight: 700; font-size: 16px; color: #9a3412; }
     .notice-text { font-size: 14px; color: #7c2d12; }
-
     .order-box { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
     .summary-bar { background: #fff8f5; border: 1px solid #f3d6cf; border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .summary-total { font-size: 18px; font-weight: 700; color: var(--accent); }
@@ -84,33 +62,10 @@
     .order-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
     .note { font-size: 13px; color: var(--muted); margin-top: 10px; }
     footer { background: #1d1a18; color: #b8b2a8; padding: 24px 0 80px; font-size: 13px; margin-top: 20px; }
-
     .support-fab { position: fixed; right: 20px; bottom: 20px; z-index: 999; display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .support-label { background: #1d1a18; color: #fff; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); white-space: nowrap; transition: transform 0.2s ease; }
-    .support-circle { width: 60px; height: 60px; border-radius: 50%; background: var(--orange); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(249, 115, 22, 0.45); transition: background 0.2s ease, transform 0.2s ease; flex-shrink: 0; animation: pulseRing 2.4s infinite; }
-    .support-fab:hover .support-circle { background: var(--orange-dark); transform: scale(1.06); }
-    .support-fab:hover .support-label { transform: translateX(-2px); }
-
-    @keyframes fadeSlideUp {
-      0% { opacity: 0; transform: translateY(24px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55); }
-      70% { box-shadow: 0 0 0 14px rgba(249, 115, 22, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
-    }
-    .hero .badge { opacity: 0; animation: fadeSlideUp 0.6s ease-out 0.05s forwards; }
-    .hero h1 { opacity: 0; animation: fadeSlideUp 0.65s ease-out 0.18s forwards; }
-    .hero p { opacity: 0; animation: fadeSlideUp 0.65s ease-out 0.32s forwards; }
-    .hero .cta-group { opacity: 0; animation: fadeSlideUp 0.65s ease-out 0.46s forwards; }
-
-    @media (max-width: 540px) {
-      .price-row { flex-direction: column; align-items: flex-start; }
-      .item-controls { width: 100%; justify-content: space-between; }
-      .support-fab { right: 14px; bottom: 14px; }
-      .support-circle { width: 56px; height: 56px; }
-    }
+    .support-label { background: #1d1a18; color: #fff; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); white-space: nowrap; }
+    .support-circle { width: 60px; height: 60px; border-radius: 50%; background: var(--orange); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(249, 115, 22, 0.45); flex-shrink: 0; }
+    @media (max-width: 540px) { .price-row { flex-direction: column; align-items: flex-start; } .item-controls { width: 100%; justify-content: space-between; } }
   </style>
 </head>
 <body>
@@ -125,7 +80,6 @@
       </nav>
     </div>
   </header>
-
   <section class="hero">
     <div class="container">
       <div class="badge">Только Воронеж • Свежее приготовление под заказ</div>
@@ -137,7 +91,6 @@
       </div>
     </div>
   </section>
-
   <section id="how">
     <div class="container">
       <h2>Как работает предзаказ</h2>
@@ -148,9 +101,27 @@
       </div>
     </div>
   </section>
-
   <section id="price">
     <div class="container">
       <div class="price-header">
         <div>
           <h2 style="margin-bottom: 4px;">Прайс-лист (цена за 100 грамм)</h2>
+          <p style="font-size: 14px; color: var(--muted);">Нажимайте «+» чтобы добавить нужное количество (шаг 100 г)</p>
+        </div>
+        <input type="text" id="search" class="search-input" placeholder="Поиск салата (например: спаржа)..." oninput="renderMenu()" />
+      </div>
+      <div class="price-list-wrap" id="menu-container"></div>
+    </div>
+  </section>
+  <section id="order-form">
+    <div class="container">
+      <h2>Оформление предзаказа</h2>
+      <div class="notice-box">
+        <div class="notice-title">Важно перед оформлением заказа:</div>
+        <div class="notice-text">Чтобы мы начали готовить заказ, <strong>обязательно напишите техподдержке в мессенджер MAX</strong> (нажмите синюю кнопку <strong>MAX</strong> ниже или оранжевый кружок в правом нижнем углу). После нажатия вас перекинет в профиль в MAX, а готовый список ваших покупок уже будет скопирован — просто вставьте его в чат и отправьте!</div>
+        <div><button type="button" class="btn btn-max" onclick="copyAndOpenMax()">Написать техподдержке в MAX</button></div>
+      </div>
+      <div class="order-box">
+        <div class="summary-bar">
+
+          
