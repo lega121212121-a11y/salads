@@ -96,7 +96,7 @@ footer{background:#1d1e22;color:rgba(255,255,255,.75);text-align:center;padding:
       <button class="tab" id="tabLog" onclick="switchTab('log')">Вход</button>
     </div>
     <form id="authForm">
-      <div class="fg"><label>Почта, телефон или имя аккаунта</label><input id="authLogin" required placeholder="alex@mail.ru или +7900... или melodies"></div>
+      <div class="fg"><label>Почта, телефон или логин</label><input id="authLogin" required placeholder="alex@mail.ru или +7900... или melodies"></div>
       <div class="fg"><label>Пароль</label><input type="password" id="authPass" required placeholder="Введите пароль"></div>
       <button type="submit" class="btn bp" style="width:100%" id="authSubmitBtn">Создать аккаунт</button>
     </form>
@@ -120,3 +120,6 @@ footer{background:#1d1e22;color:rgba(255,255,255,.75);text-align:center;padding:
   <section id="menu">
     <h2 class="st">Наши салаты и цены</h2>
     <p class="ss">Цены за 100 г. В корзине можно менять вес по ± 50 г или вписать любое число.</p>
+    <div class="sbar"><input type="text" id="q" placeholder="Поиск по полочкам (спаржа, морковь, креветки, грузди)..."></div>
+    <div class="cats" id="catBar"></div>
+    <div id="shelves"></div>
