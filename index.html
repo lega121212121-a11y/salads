@@ -4,111 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Воронеж — Корейские салаты</title>
-<style>
-:root{--p:#e63946;--pd:#b81421;--a:#ff7b00;--bg:#fcf8f3;--card:#fff;--t:#1c1d21;--m:#6c757d;--b:#efe5d8;--sh:0 10px 28px rgba(28,29,33,.06)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--t);line-height:1.5;overflow-x:hidden}
-
-/* СТАРТОВАЯ АНИМАЦИЯ */
-#intro{position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,#3d0a0e,#090102);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;cursor:pointer;transition:.7s}
-#intro.hide{opacity:0;visibility:hidden;transform:scale(1.05);pointer-events:none}
-.ic{font-size:clamp(2.5rem,8vw,5rem);font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:14px;filter:blur(10px);opacity:0;animation:c1 1.1s forwards;text-shadow:0 0 30px rgba(255,123,0,.7)}
-.is{font-size:clamp(1.3rem,4.5vw,2.5rem);font-weight:800;color:#ff9f1c;margin-top:8px;opacity:0;transform:translateY(18px);animation:c2 .9s .45s forwards}
-.il{width:0;height:3px;background:linear-gradient(90deg,transparent,#ff7b00,#ffba08,#ff7b00,transparent);margin:20px auto;animation:c3 .9s .75s forwards}
-.isk{position:absolute;bottom:32px;font-size:.88rem;color:rgba(255,255,255,.8);background:rgba(255,255,255,.1);padding:8px 18px;border-radius:50px}
-@keyframes c1{to{opacity:1;letter-spacing:5px;filter:blur(0)}}
-@keyframes c2{to{opacity:1;transform:translateY(0)}}
-@keyframes c3{to{width:min(300px,70vw)}}
-
-/* ОРАНЖЕВЫЙ КРУЖОК ТЕХПОДДЕРЖКИ */
-.fab{position:fixed;right:22px;bottom:22px;width:62px;height:62px;background:linear-gradient(135deg,#ff8800,#ff5500);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 8px 24px rgba(255,102,0,.5);z-index:9000;transition:.2s;animation:fabp 2s infinite}
-.fab:hover{transform:scale(1.1)}
-.fab svg{width:28px;height:28px;fill:currentColor}
-@keyframes fabp{0%{box-shadow:0 0 0 0 rgba(255,115,0,.6)}70%{box-shadow:0 0 0 15px rgba(255,115,0,0)}100%{box-shadow:0 0 0 0 rgba(255,115,0,0)}}
-
-/* ШАПКА */
-header{background:linear-gradient(135deg,#9e0b16 0%,#e63946 52%,#ff7b00 100%);color:#fff;padding:22px 20px 56px;text-align:center;border-radius:0 0 36px 36px;box-shadow:0 14px 36px rgba(230,57,70,.22)}
-.topbar{max-width:1120px;margin:0 auto 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.badge{background:rgba(255,255,255,.18);backdrop-filter:blur(6px);padding:7px 16px;border-radius:50px;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;gap:6px}
-.otag{background:#ffd60a;color:#1c1d21;font-weight:800;font-size:.72rem;padding:2px 8px;border-radius:50px;text-transform:uppercase;letter-spacing:.5px}
-.ab{background:rgba(0,0,0,.25);color:#fff;border:1px solid rgba(255,255,255,.4);padding:7px 15px;border-radius:50px;font:600 .85rem inherit;cursor:pointer;transition:.2s}
-.ab:hover{background:rgba(0,0,0,.4)}
-header h1{font-size:clamp(1.9rem,5vw,3.1rem);font-weight:800;margin-bottom:10px;letter-spacing:-.5px}
-header p{max-width:620px;margin:0 auto 26px;opacity:.95;font-size:1.02rem}
-.hbtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:14px;font:700 .95rem inherit;text-decoration:none;border:none;cursor:pointer;transition:.2s}
-.btn:hover{transform:translateY(-2px)}
-.bw{background:#fff;color:var(--pd);box-shadow:0 8px 20px rgba(0,0,0,.15)}
-.bo{background:rgba(255,255,255,.16);color:#fff;border:2px solid rgba(255,255,255,.75)}
-.bp{background:var(--p);color:#fff;box-shadow:0 6px 16px rgba(230,57,70,.25)}
-.ba{background:linear-gradient(135deg,#ff8800,#ff6200);color:#fff;box-shadow:0 6px 16px rgba(255,123,0,.3)}
-
-/* МОДАЛКА АВТОРИЗАЦИИ */
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);z-index:9500;display:none;align-items:center;justify-content:center;padding:20px}
-.modal.open{display:flex}
-.mcard{background:#fff;border-radius:24px;padding:28px;max-width:400px;width:100%;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.3)}
-.mclose{position:absolute;right:18px;top:14px;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--m)}
-.tabs{display:flex;gap:8px;margin-bottom:18px;background:var(--bg);padding:5px;border-radius:12px}
-.tab{flex:1;padding:9px;border:none;background:none;border-radius:9px;font:700 .9rem inherit;cursor:pointer;color:var(--m)}
-.tab.act{background:#fff;color:var(--pd);box-shadow:0 2px 8px rgba(0,0,0,.08)}
-
-/* КОНТЕЙНЕР И ЗАГОЛОВКИ */
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-section{padding:48px 0}
-.st{text-align:center;font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:800;margin-bottom:8px}
-.ss{text-align:center;color:var(--m);margin-bottom:26px;font-size:.96rem}
-
-/* ПОИСК И ПОЛОЧКИ */
-.sbar{max-width:480px;margin:0 auto 20px}
-.sbar input{width:100%;padding:14px 20px;border-radius:16px;border:2px solid var(--b);font:inherit;outline:none;background:#fff;box-shadow:var(--sh);transition:.2s}
-.sbar input:focus{border-color:var(--a)}
-.cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:32px}
-.cbtn{background:#fff;border:1.5px solid var(--b);padding:9px 16px;border-radius:50px;font:600 .88rem inherit;cursor:pointer;color:var(--t);transition:.2s}
-.cbtn:hover{border-color:var(--a)}
-.cbtn.act{background:var(--p);color:#fff;border-color:var(--p);box-shadow:0 4px 12px rgba(230,57,70,.3)}
-.shelf{margin-bottom:36px}
-.stitle{font-size:1.3rem;font-weight:800;margin-bottom:16px;padding-left:14px;border-left:5px solid var(--a);display:flex;align-items:center;gap:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--b);border-radius:18px;padding:18px;box-shadow:var(--sh);display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
-.card:hover{transform:translateY(-4px);border-color:#ffd1a6}
-.ct{font-size:1.05rem;font-weight:700;margin-bottom:12px}
-.cf{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px dashed var(--b)}
-.pr{font-weight:800;font-size:1.12rem;color:var(--pd)}
-.pr span{font-size:.8rem;font-weight:400;color:var(--m)}
-.abtn{background:#fff1e6;color:#d95d00;border:none;padding:8px 14px;border-radius:10px;font:700 .86rem inherit;cursor:pointer;transition:.2s}
-.abtn:hover{background:var(--a);color:#fff}
-
-/* КИОСКИ */
-.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.kcard{background:#fff;border-radius:22px;padding:26px;border:1.5px solid var(--b);box-shadow:var(--sh)}
-.knum{display:inline-block;background:var(--p);color:#fff;font-weight:800;font-size:.82rem;padding:5px 14px;border-radius:50px;margin-bottom:12px}
-.kcard h3{font-size:1.2rem;margin-bottom:6px}
-.kcard p{color:var(--m);font-size:.94rem;margin-bottom:12px}
-
-/* ФОРМА ПРЕДЗАКАЗА И ОТЗЫВЫ */
-.box{background:#fff;border-radius:26px;padding:30px;border:1px solid var(--b);box-shadow:var(--sh);max-width:740px;margin:0 auto}
-.clist{background:var(--bg);border-radius:16px;padding:16px;margin-bottom:20px;font-size:.94rem;border:1px solid var(--b)}
-.citem{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #eadfd2}
-.citem:last-child{border:none}
-.qctrl{display:inline-flex;align-items:center;gap:6px}
-.qbtn{background:#fff;border:1.5px solid var(--b);padding:5px 10px;border-radius:8px;font:700 .84rem inherit;cursor:pointer;transition:.15s}
-.qbtn:hover{background:var(--a);color:#fff;border-color:var(--a)}
-.qinp{width:72px;padding:5px 6px;border:1.5px solid var(--b);border-radius:8px;text-align:center;font:700 .88rem inherit}
-.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:600px){.fgrid{grid-template-columns:1fr}}
-.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
-.fg label{font-weight:700;font-size:.9rem}
-.fg input,.fg textarea{padding:12px 15px;border-radius:12px;border:1.5px solid var(--b);font:inherit;outline:none;background:#fff;transition:.2s}
-.fg input:focus,.fg textarea:focus{border-color:var(--a)}
-.rgroup{display:flex;flex-direction:column;gap:8px}
-.ropt{display:flex;align-items:center;gap:10px;padding:12px 15px;border:1.5px solid var(--b);border-radius:12px;cursor:pointer;font-size:.94rem;transition:.15s}
-.ropt:hover{border-color:var(--a);background:#fffcf9}
-.pnote{background:#fff4e6;border-left:4px solid var(--a);padding:13px 15px;border-radius:10px;font-size:.9rem;margin-bottom:18px;color:#5c3d1e}
-.ccard{background:#fff;padding:20px;border-radius:18px;border:1px solid var(--b);margin-top:16px;box-shadow:0 4px 14px rgba(0,0,0,.03)}
-.chead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:700}
-.chead span:last-child{font-weight:400;font-size:.82rem;color:var(--m)}
-footer{background:#1c1d21;color:rgba(255,255,255,.75);text-align:center;padding:32px 20px;margin-top:40px;font-size:.92rem}
-</style>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -127,3 +26,101 @@ footer{background:#1c1d21;color:rgba(255,255,255,.75);text-align:center;padding:
   <div class="mcard">
     <button class="mclose" onclick="closeAuth()">✕</button>
     <div class="tabs">
+      <button class="tab act" id="tabReg" onclick="switchTab('reg')">Регистрация</button>
+      <button class="tab" id="tabLog" onclick="switchTab('log')">Вход</button>
+    </div>
+    <form id="authForm">
+      <div class="fg"><label>Почта, телефон или логин</label><input id="authLogin" required placeholder="alex@mail.ru или melodies"></div>
+      <div class="fg"><label>Пароль</label><input type="password" id="authPass" required placeholder="Введите пароль"></div>
+      <button type="submit" class="btn bp" style="width:100%" id="authSubmitBtn">Создать аккаунт</button>
+    </form>
+  </div>
+</div>
+
+<header>
+  <div class="topbar">
+    <div class="badge">📍 Только в Воронеже • Свежее каждый день</div>
+    <div id="authBar"><button class="ab" onclick="openAuth('reg')">👤 Регистрация / Вход</button></div>
+  </div>
+  <h1>Корейские салаты в Воронеже</h1>
+  <p>Домашние рецепты, ароматные специи и свежие овощи. Выбирайте нужный вес на полочках и оформляйте предзаказ.</p>
+  <div class="hbtns">
+    <a href="#menu" class="btn bw">🥗 Меню по полочкам</a>
+    <a href="#order" class="btn bo">🛒 Сделать предзаказ</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="menu">
+    <h2 class="st">Наши салаты и цены</h2>
+    <p class="ss">Цены за 100 г. В корзине можно менять вес по ± 50 г или вписать любое число.</p>
+    <div class="sbar"><input type="text" id="q" placeholder="🔍 Поиск по полочкам (спаржа, морковь, креветки, грузди)..."></div>
+    <div class="cats" id="catBar"></div>
+    <div id="shelves"></div>
+  </section>
+
+  <section id="kiosks">
+    <h2 class="st">Наши киоски в Воронеже</h2>
+    <p class="ss">Работаем только в Воронеже — забирайте предзаказ без очереди</p>
+    <div class="kgrid">
+      <div class="kcard"><span class="knum">Киоск № 9</span><h3>ул. 9 Января</h3><p>Рынок рядом со школой № 57, киоск № 9.</p><b class="khours">🕒 Ежедневно 08:00 – 19:00</b></div>
+      <div class="kcard"><span class="knum">Киоск № 56</span><h3>ул. Танеева</h3><p>Торговая точка на ул. Танеева, киоск № 56.</p><b class="khours">🕒 Ежедневно 08:00 – 19:00</b></div>
+      <div class="kcard"><span class="knum">Киоск № 73</span><h3>ул. Моисеева</h3><p>Рынок на ул. Моисеева, киоск № 73.</p><b class="khours">🕒 Ежедневно 08:00 – 19:00</b></div>
+    </div>
+  </section>
+
+  <section id="order">
+    <h2 class="st">Сделать предзаказ</h2>
+    <p class="ss">Отрегулируйте вес каждого салата, выберите оплату и нажмите «В чат»</p>
+    <div class="box">
+      <div class="clist"><b>Ваш заказ:</b><div id="ci" class="cempty">Пока ничего не выбрано. Нажмите «+ В заказ» на любой полочке выше.</div></div>
+      <div class="fg"><label>Ваше имя или аккаунт</label><input id="cn" placeholder="Например: Алексей"></div>
+      <div class="fg">
+        <label>Выберите киоск в Воронеже (08:00 – 19:00)</label>
+        <div class="rgroup">
+          <label class="ropt"><input type="radio" name="kiosk" value="Киоск № 9 — ул. 9 Января (у школы № 57)" checked> Киоск № 9 — ул. 9 Января (рынок у школы № 57)</label>
+          <label class="ropt"><input type="radio" name="kiosk" value="Киоск № 56 — ул. Танеева"> Киоск № 56 — ул. Танеева</label>
+          <label class="ropt"><input type="radio" name="kiosk" value="Киоск № 73 — ул. Моисеева"> Киоск № 73 — ул. Моисеева</label>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Способ и время оплаты</label>
+        <div class="rgroup">
+          <label class="ropt"><input type="radio" name="pay" value="cash" checked onchange="updPay()"> 💵 Наличными — оплата только у киоска, когда забираете заказ</label>
+          <label class="ropt"><input type="radio" name="pay" value="card" onchange="updPay()"> 💳 Картой — часть заказа (50%) сейчас, остальное у киоска при получении</label>
+        </div>
+      </div>
+      <div class="pnote" id="pnote">💵 <b>Наличными:</b> оплата только у киоска, когда забираете заказ.</div>
+      <div class="fg"><label>Комментарий (время до 19:00, пожелания по остроте)</label><textarea id="cm" rows="3" placeholder="Например: заберу сегодня в 18:00, морковь поострее"></textarea></div>
+      <div class="obtns">
+        <button type="button" class="btn ba" onclick="sendOrder()">💬 В чат</button>
+        <a href="tel:+79525474360" class="btn bp">📞 Позвонить</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <h2 class="st">Отзывы покупателей</h2>
+    <p class="ss">Оставьте комментарий о наших салатах и киосках в Воронеже</p>
+    <div style="max-width:740px;margin:0 auto">
+      <form class="box" id="rf">
+        <div class="fgrid">
+          <div class="fg"><label>Ваше имя</label><input id="rn" required placeholder="Как вас зовут?"></div>
+          <div class="fg"><label>Оценка (от 1 до 5)</label><input id="rr" type="number" min="1" max="5" value="5" required></div>
+        </div>
+        <div class="fg"><label>Ваш комментарий</label><textarea id="rt" rows="3" required placeholder="Напишите ваш отзыв..."></textarea></div>
+        <button type="submit" class="btn bp">Оставить комментарий</button>
+      </form>
+      <div id="rl"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <b>Воронеж — Корейские салаты</b><br>
+  Киоск № 9 (ул. 9 Января) • Киоск № 56 (ул. Танеева) • Киоск № 73 (ул. Моисеева) • 08:00 – 19:00
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
