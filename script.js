@@ -1,7 +1,7 @@
+const TG_WORKER_URL = 'https://workers.dev';
+const SUP = "https://max.ru";
+
 setTimeout(()=>{let i=document.getElementById('intro');if(i)i.classList.add('hide')},3500);
-const SUP="https://max.ru";
-const TG_TOKEN="9132188044:AAGJjftWWhsI7CpL0pbl3A_RU9Vu3ry8jEs";
-const TG_CHAT_ID="7846686483";
 
 const DEFAULT_S=[
   ["Морковь",70,"🥗 Классика и овощи"],["Спаржа",95,"🥗 Классика и овощи"],["Фунчоза",50,"🥗 Классика и овощи"],
@@ -23,14 +23,19 @@ const DEFAULT_S=[
 ];
 
 function getMenu(){try{let m=JSON.parse(localStorage.getItem('vrn_menu'));return Array.isArray(m)&&m.length?m:JSON.parse(JSON.stringify(DEFAULT_S))}catch(e){return JSON.parse(JSON.stringify(DEFAULT_S))}}
-function saveMenu(m){localStorage.setItem('vrn_menu',JSON.stringify(m));draw()}
+function saveMenu(m){localStorage.setItem('vrn_menu',JSON.stringify(m));S=m;draw()}
 let S=getMenu();
 
-/* СИСТЕМА ОХРАНЫ И TELEGRAM-УВЕДОМЛЕНИЙ */
+/* БЕЗОПАСНЫЕ TELEGRAM-УВЕДОМЛЕНИЯ ЧЕРЕЗ WORKER */
 function sendTgAlert(text){
-  let msg=encodeURIComponent(text);
-  fetch(`https://telegram.org{TG_TOKEN}/sendMessage?chat_id=${TG_CHAT_ID}&text=${msg}`).catch(()=>{});
+  if(!TG_WORKER_URL || TG_WORKER_URL.includes('ТВОЙ-ВОРКЕР')) return;
+  fetch(TG_WORKER_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text: text })
+  }).catch(()=>{});
 }
+
 function genRecId(){
   let chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   let p1=Math.floor(1000+Math.random()*9000);
@@ -39,7 +44,7 @@ function genRecId(){
 }
 function getRecIds(){try{return JSON.parse(localStorage.getItem('vrn_recids'))||{}}catch(e){return{}}}
 function saveRecIds(r){localStorage.setItem('vrn_recids',JSON.stringify(r))}
-function getSecLogs(){try{let l=JSON.parse(localStorage.getItem('vrn_seclogs'));return Array.isArray(l)?l:new Array()}catch(e){return new Array()}}
+function getSecLogs(){try{let l=JSON.parse(localStorage.getItem('vrn_seclogs'));return Array.isArray(l)?l:[]}catch(e){return[]}}
 function logSecurity(event,login,details){
   let logs=getSecLogs();
   let time=new Date().toLocaleString('ru-RU');
@@ -64,8 +69,8 @@ function getRankBadge(n){
   return ` <span style="background:${bg};color:#fff;font-weight:800;font-size:.7rem;padding:2px 8px;border-radius:50px;margin-left:4px;text-transform:uppercase">${title}</span>`;
 }
 function setRank(n,t){if(!n)return;let m=getMod(),k=n.toLowerCase();if(t)m.ranks[k]=t;else delete m.ranks[k];saveMod(m);renU();lR()}
-function setBan(n,s){if(!n)return;if(isO(n))return alert('Нельзя забанить владельца!');let m=getMod(),k=n.toLowerCase();if(s)m.bans[k]=true;else delete m.bans[k];saveMod(m);let cur=getCurUser();if(s&&cur&&cur.l.toLowerCase()===k){localStorage.removeItem('vcu');renU()}if(typeof ocRenderUsers==='function')ocRenderUsers();lR()}
-function setMute(n,s){if(!n)return;if(isO(n))return alert('Нельзя замутить владельца!');let m=getMod(),k=n.toLowerCase();if(s)m.mutes[k]=true;else delete m.mutes[k];saveMod(m);if(typeof ocRenderUsers==='function')ocRenderUsers();lR()}
+function setBan(n,s){if(!n)return;if(isO(n))return alert('Нельзя забанить владельца!');let m=getMod(),k=n.toLowerCase();if(s)m.bans[k]=true;else delete m.bans[k];saveMod(m);let cur=getCurUser();if(s&&cur&&cur.l.toLowerCase()===k){localStorage.removeItem('vcu');renU()}renderOwnerConsole();lR()}
+function setMute(n,s){if(!n)return;if(isO(n))return alert('Нельзя замутить владельца!');let m=getMod(),k=n.toLowerCase();if(s)m.mutes[k]=true;else delete m.mutes[k];saveMod(m);renderOwnerConsole();lR()}
 
 function applySettings(){
   let snowOn=localStorage.getItem('vrn_snow')!=='off';
@@ -145,6 +150,7 @@ document.getElementById('authForm').onsubmit=e=>{
   let p=document.getElementById('authPass').value.trim();
   let u=JSON.parse(localStorage.getItem('vu'))||{};
   let rids=getRecIds();
+  let key=Object.keys(u).find(k=>k.toLowerCase()===l.toLowerCase())||l;
 
   if(isBanned(l)){
     logSecurity('Попытка входа забаненного',l,'Заблокированный пользователь пытался войти');
@@ -152,4 +158,3 @@ document.getElementById('authForm').onsubmit=e=>{
   }
 
   if(authMode==='rec'){
-    let enteredId=(document.getElementById('authRecId').value||'').trim().toUpperCase();
