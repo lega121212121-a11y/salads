@@ -76,4 +76,9 @@ function sendOrder(){
   if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});
   alert('Заказ скопирован! Сейчас откроется чат — просто нажмите «Вставить».');
   window.open(SUP+'?text='+encodeURIComponent(txt),'_blank');
-} 
+}
+
+function toggleReply(idx){let f=document.getElementById('repF'+idx);if(f)f.style.display=f.style.display==='none'?'block':'none'}
+function addReply(e,idx){
+  e.preventDefault();
+  let a=JSON.parse(localStorage.getItem('vr'))||[];
