@@ -25,14 +25,16 @@
     <div class="tabs">
       <button class="tab act" id="tabReg" onclick="switchTab('reg')">Регистрация</button>
       <button class="tab" id="tabLog" onclick="switchTab('log')">Вход</button>
+      <button class="tab" id="tabRec" onclick="switchTab('rec')">Восстановить</button>
     </div>
     <form id="authForm">
-      <div class="fg"><label>Почта, телефон или логин</label><input id="authLogin" required placeholder="alex@mail.ru или melodies"></div>
-      <div class="fg"><label>Пароль</label><input type="password" id="authPass" required placeholder="Введите пароль"></div>
+      <div class="fg"><label id="authLoginLbl">Почта, телефон или логин</label><input id="authLogin" required placeholder="alex@mail.ru или melodies"></div>
+      <div class="fg" id="recIdBox" style="display:none"><label>Ваш ID восстановления (Recovery ID)</label><input id="authRecId" placeholder="Например: VRN-4829-AB"></div>
+      <div class="fg"><label id="authPassLbl">Пароль</label><input type="password" id="authPass" required placeholder="Введите пароль"></div>
       <button type="submit" class="btn bp" style="width:100%" id="authSubmitBtn">Создать аккаунт</button>
     </form>
   </div>
-</div>
+</div> 
 
 <header>
   <div class="topbar">
