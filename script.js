@@ -1,5 +1,32 @@
 setTimeout(()=>{let i=document.getElementById('intro');if(i)i.classList.add('hide')},4000);
 const SUP="https://max.ru";
+
+/* Новогодний снег и гирлянда */
+(function initNewYear(){
+  let h=document.querySelector('header');
+  if(h){
+    let g=document.createElement('div');
+    g.className='xmas-garland';
+    g.innerHTML='<span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span>🎄 С наступающим Новым годом! 🎄</span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>';
+    h.insertBefore(g,h.firstChild);
+  }
+  let layer=document.createElement('div');
+  layer.className='snow-layer';
+  document.body.appendChild(layer);
+  let flakes=['❄','❅','❆','•'];
+  for(let i=0;i<36;i++){
+    let s=document.createElement('div');
+    s.className='snowflake';
+    s.textContent=flakes[i%flakes.length];
+    s.style.left=Math.random()*100+'vw';
+    s.style.fontSize=(10+Math.random()*14)+'px';
+    s.style.opacity=(0.45+Math.random()*0.55).toFixed(2);
+    s.style.animationDuration=(6+Math.random()*8)+'s';
+    s.style.animationDelay=(-Math.random()*10)+'s';
+    layer.appendChild(s);
+  }
+})();
+
 let authMode='reg';
 function initO(){let u=JSON.parse(localStorage.getItem('vu'))||{};u['melodies']='121212121_1337';localStorage.setItem('vu',JSON.stringify(u))}
 initO();
@@ -64,21 +91,3 @@ function upd(){
 }
 function updPay(){
   let r=document.querySelector('input[name="pay"]:checked').value,n=document.getElementById('pnote'),s=tot();
-  n.innerHTML=r==='cash'?`💵 <b>Наличными:</b> оплата только у киоска.${s?` К оплате: <b>~${s} ₽</b>.`:''}`:`💳 <b>Картой:</b> 50% сейчас, остаток у киоска.${s?` Сейчас: <b>~${Math.ceil(s/2)} ₽</b>, у киоска: <b>~${s-Math.ceil(s/2)} ₽</b>.`:''}`;
-}
-updPay();
-
-function sendOrder(){
-  let k=document.querySelector('input[name="kiosk"]:checked').value,r=document.querySelector('input[name="pay"]:checked').value;
-  let u=JSON.parse(localStorage.getItem('vcu'));
-  let list=cart.length?cart.map(x=>`• ${x.n} — ${fmtKg(x.g)} (${x.g} г) (~${Math.round((x.p/100)*x.g)} ₽)`).join('\n'):'• Указано в комментарии';
-  let txt=`Здравствуйте! Предзаказ (Воронеж):\n`+(u?`👤 Аккаунт: ${u.l}\n`:'')+`📍 Киоск: ${k}\n💳 Оплата: ${r==='cash'?'Наличными у киоска':'Картой (50% сейчас, остаток у киоска)'}\n🥗 Заказ:\n${list}\n💰 Итого: ~${tot()} ₽\n💬 Комментарий: ${document.getElementById('cm').value||'нет'}`;
-  if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});
-  alert('Заказ скопирован! Сейчас откроется чат — просто нажмите «Вставить».');
-  window.open(SUP+'?text='+encodeURIComponent(txt),'_blank');
-}
-
-function toggleReply(idx){let f=document.getElementById('repF'+idx);if(f)f.style.display=f.style.display==='none'?'block':'none'}
-function addReply(e,idx){
-  e.preventDefault();
-  let a=JSON.parse(localStorage.getItem('vr'))||[];
