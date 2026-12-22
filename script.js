@@ -1,7 +1,5 @@
 setTimeout(()=>{let i=document.getElementById('intro');if(i)i.classList.add('hide')},3500);
 const SUP="https://max.ru";
-const TG_TOKEN="9132188044:AAGJjftWWhsI7CpL0pbl3A_RU9Vu3ry8jEs";
-const TG_CHAT_ID="7846686483";
 
 const DEFAULT_S=[
   ["Морковь",70,"🥗 Классика и овощи"],["Спаржа",95,"🥗 Классика и овощи"],["Фунчоза",50,"🥗 Классика и овощи"],
@@ -23,31 +21,8 @@ const DEFAULT_S=[
 ];
 
 function getMenu(){try{let m=JSON.parse(localStorage.getItem('vrn_menu'));return Array.isArray(m)&&m.length?m:JSON.parse(JSON.stringify(DEFAULT_S))}catch(e){return JSON.parse(JSON.stringify(DEFAULT_S))}}
-function saveMenu(m){localStorage.setItem('vrn_menu',JSON.stringify(m));draw()}
+function saveMenu(m){localStorage.setItem('vrn_menu',JSON.stringify(m));S=m;draw()}
 let S=getMenu();
-
-/* СИСТЕМА ОХРАНЫ И TELEGRAM-УВЕДОМЛЕНИЙ */
-function sendTgAlert(text){
-  let msg=encodeURIComponent(text);
-  fetch(`https://telegram.org{TG_TOKEN}/sendMessage?chat_id=${TG_CHAT_ID}&text=${msg}`).catch(()=>{});
-}
-function genRecId(){
-  let chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let p1=Math.floor(1000+Math.random()*9000);
-  let p2=chars[Math.floor(Math.random()*chars.length)]+chars[Math.floor(Math.random()*chars.length)];
-  return `VRN-${p1}-${p2}`;
-}
-function getRecIds(){try{return JSON.parse(localStorage.getItem('vrn_recids'))||{}}catch(e){return{}}}
-function saveRecIds(r){localStorage.setItem('vrn_recids',JSON.stringify(r))}
-function getSecLogs(){try{let l=JSON.parse(localStorage.getItem('vrn_seclogs'));return Array.isArray(l)?l:new Array()}catch(e){return new Array()}}
-function logSecurity(event,login,details){
-  let logs=getSecLogs();
-  let time=new Date().toLocaleString('ru-RU');
-  logs.unshift({time,event,login,details});
-  if(logs.length>50)logs.pop();
-  localStorage.setItem('vrn_seclogs',JSON.stringify(logs));
-  sendTgAlert(`🚨 ОХРАНА САЙТА (${time})\nСобытие: ${event}\nАккаунт: ${login}\nДетали: ${details}`);
-}
 
 const ROLE_COLORS={'Техподдержка':'#0096c7','Админ':'#e63946','Модер':'#ff7b00','Постоянный клиент':'#2b9348','VIP':'#9b5de5'};
 function getMod(){try{let m=JSON.parse(localStorage.getItem('vrn_mod'));return m&&typeof m==='object'?{bans:m.bans||{},mutes:m.mutes||{},ranks:m.ranks||{}}:{bans:{},mutes:{},ranks:{}}}catch(e){return{bans:{},mutes:{},ranks:{}}}}
@@ -64,8 +39,8 @@ function getRankBadge(n){
   return ` <span style="background:${bg};color:#fff;font-weight:800;font-size:.7rem;padding:2px 8px;border-radius:50px;margin-left:4px;text-transform:uppercase">${title}</span>`;
 }
 function setRank(n,t){if(!n)return;let m=getMod(),k=n.toLowerCase();if(t)m.ranks[k]=t;else delete m.ranks[k];saveMod(m);renU();lR()}
-function setBan(n,s){if(!n)return;if(isO(n))return alert('Нельзя забанить владельца!');let m=getMod(),k=n.toLowerCase();if(s)m.bans[k]=true;else delete m.bans[k];saveMod(m);let cur=getCurUser();if(s&&cur&&cur.l.toLowerCase()===k){localStorage.removeItem('vcu');renU()}if(typeof ocRenderUsers==='function')ocRenderUsers();lR()}
-function setMute(n,s){if(!n)return;if(isO(n))return alert('Нельзя замутить владельца!');let m=getMod(),k=n.toLowerCase();if(s)m.mutes[k]=true;else delete m.mutes[k];saveMod(m);if(typeof ocRenderUsers==='function')ocRenderUsers();lR()}
+function setBan(n,s){if(!n)return;if(isO(n))return alert('Нельзя забанить владельца!');let m=getMod(),k=n.toLowerCase();if(s)m.bans[k]=true;else delete m.bans[k];saveMod(m);let cur=getCurUser();if(s&&cur&&cur.l.toLowerCase()===k){localStorage.removeItem('vcu');renU()}renderOwnerConsole();lR()}
+function setMute(n,s){if(!n)return;if(isO(n))return alert('Нельзя замутить владельца!');let m=getMod(),k=n.toLowerCase();if(s)m.mutes[k]=true;else delete m.mutes[k];saveMod(m);renderOwnerConsole();lR()}
 
 function applySettings(){
   let snowOn=localStorage.getItem('vrn_snow')!=='off';
@@ -75,7 +50,8 @@ function applySettings(){
     let h=document.querySelector('header');
     if(h){let g=document.createElement('div');g.className='xmas-garland';g.innerHTML='<span class="xmas-bulb"></span><span class="xmas-bulb"></span><span>🎄 С наступающим Новым годом! 🎄</span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>';h.insertBefore(g,h.firstChild)}
     let l=document.createElement('div');l.className='snow-layer';document.body.appendChild(l);
-    for(let i=0;i<30;i++){let s=document.createElement('div');s.className='snowflake';s.textContent=['❄','❅','❆'][i%3];s.style.left=Math.random()*100+'vw';s.style.fontSize=(11+Math.random()*12)+'px';s.style.opacity='0.75';s.style.animationDuration=(6+Math.random()*7)+'s';s.style.animationDelay=(-Math.random()*8)+'s';l.appendChild(s)}
+    let fl=['❄','❅','❆'];
+    for(let i=0;i<30;i++){let s=document.createElement('div');s.className='snowflake';s.textContent=fl[i%3];s.style.left=Math.random()*100+'vw';s.style.fontSize=(11+Math.random()*12)+'px';s.style.opacity='0.75';s.style.animationDuration=(6+Math.random()*7)+'s';s.style.animationDelay=(-Math.random()*8)+'s';l.appendChild(s)}
   }
   let bannerTxt=localStorage.getItem('vrn_banner')||'';
   let oldB=document.getElementById('ownerBanner');if(oldB)oldB.remove();
@@ -88,37 +64,22 @@ function applySettings(){
 }
 applySettings();
 
-let authMode='reg',failCount={};
+let authMode='reg';
 function initO(){
   let u=JSON.parse(localStorage.getItem('vu'))||{};
   if(!u['melodies'])u['melodies']='121212121_1337';
   localStorage.setItem('vu',JSON.stringify(u));
-  let r=getRecIds();
-  if(!r['melodies']){r['melodies']='VRN-1337-OW';saveRecIds(r)}
 }
 initO();
 function openAuth(m){switchTab(m);document.getElementById('authModal').classList.add('open')}
 function closeAuth(){document.getElementById('authModal').classList.remove('open')}
 function switchTab(m){
-  authMode=m;
-  if(document.getElementById('tabReg'))document.getElementById('tabReg').className=m==='reg'?'tab act':'tab';
-  if(document.getElementById('tabLog'))document.getElementById('tabLog').className=m==='log'?'tab act':'tab';
-  if(document.getElementById('tabRec'))document.getElementById('tabRec').className=m==='rec'?'tab act':'tab';
-  let recBox=document.getElementById('recIdBox');
-  let recInp=document.getElementById('authRecId');
-  let passLbl=document.getElementById('authPassLbl');
-  let btn=document.getElementById('authSubmitBtn');
-  if(m==='rec'){
-    if(recBox)recBox.style.display='flex';
-    if(recInp)recInp.required=true;
-    if(passLbl)passLbl.textContent='Новый пароль';
-    if(btn)btn.textContent='Восстановить и сменить пароль';
-  }else{
-    if(recBox)recBox.style.display='none';
-    if(recInp)recInp.required=false;
-    if(passLbl)passLbl.textContent='Пароль';
-    if(btn)btn.textContent=m==='reg'?'Создать аккаунт':'Войти';
-  }
+  authMode=m==='rec'?'log':m;
+  if(document.getElementById('tabReg'))document.getElementById('tabReg').className=authMode==='reg'?'tab act':'tab';
+  if(document.getElementById('tabLog'))document.getElementById('tabLog').className=authMode==='log'?'tab act':'tab';
+  if(document.getElementById('tabRec'))document.getElementById('tabRec').style.display='none';
+  if(document.getElementById('recIdBox'))document.getElementById('recIdBox').style.display='none';
+  if(document.getElementById('authSubmitBtn'))document.getElementById('authSubmitBtn').textContent=authMode==='reg'?'Создать аккаунт':'Войти';
 }
 function isO(n){return n&&n.toLowerCase()==='melodies'}
 function getCurUser(){try{return JSON.parse(localStorage.getItem('vcu'))}catch(e){return null}}
@@ -128,9 +89,7 @@ function renU(){
   if(u&&isBanned(u.l)){localStorage.removeItem('vcu');u=null;alert('Ваш аккаунт заблокирован владельцем сайта.')}
   if(b){
     if(u){
-      let rids=getRecIds();
-      let myId=rids[u.l]||rids[u.l.toLowerCase()]||'';
-      b.innerHTML=`<span class="badge" title="Ваш ID восстановления: ${myId}">👤 ${u.l}${getRankBadge(u.l)}</span> <button class="ab" onclick="alert('🔑 Ваш ID восстановления: ${myId}\\nСохраните его в надёжном месте!')" title="Показать ID восстановления">🔑 ID</button> <button class="ab" onclick="localStorage.removeItem('vcu');renU();lR()">Выйти</button>`;
+      b.innerHTML=`<span class="badge">👤 ${u.l}${getRankBadge(u.l)}</span> <button class="ab" onclick="localStorage.removeItem('vcu');renU();lR()">Выйти</button>`;
       if(document.getElementById('rn'))document.getElementById('rn').value=u.l;
     }else{
       b.innerHTML=`<button class="ab" onclick="openAuth('reg')">👤 Регистрация / Вход</button>`;
@@ -144,12 +103,44 @@ document.getElementById('authForm').onsubmit=e=>{
   let l=document.getElementById('authLogin').value.trim();
   let p=document.getElementById('authPass').value.trim();
   let u=JSON.parse(localStorage.getItem('vu'))||{};
-  let rids=getRecIds();
+  let key=Object.keys(u).find(k=>k.toLowerCase()===l.toLowerCase())||l;
 
-  if(isBanned(l)){
-    logSecurity('Попытка входа забаненного',l,'Заблокированный пользователь пытался войти');
-    return alert('Этот аккаунт забанен владельцем сайта!');
+  if(isBanned(l))return alert('Этот аккаунт забанен владельцем сайта!');
+
+  if(authMode==='reg'){
+    if(u[key])return alert('Этот логин уже занят! Переключитесь на вкладку «Вход».');
+    u[l]=p;
+    localStorage.setItem('vu',JSON.stringify(u));
+    localStorage.setItem('vcu',JSON.stringify({l}));
+    closeAuth();renU();lR();
+    return;
   }
 
-  if(authMode==='rec'){
-    let enteredId=(document.getElementById('authRecId').value||'').trim().toUpperCase();
+  if(!u[key]||u[key]!==p)return alert('Неверный логин или пароль!');
+  localStorage.setItem('vcu',JSON.stringify({l:key}));
+  closeAuth();renU();lR();
+};
+
+let cart={},activeCat='Все';
+function draw(){
+  let q=(document.getElementById('q')?document.getElementById('q').value:'').trim().toLowerCase();
+  let cats=['Все'];
+  for(let i=0;i<S.length;i++){if(cats.indexOf(S[i][2])===-1)cats.push(S[i][2])}
+  let cb=document.getElementById('catBar');
+  if(cb)cb.innerHTML=cats.map(c=>`<button class="cbtn ${activeCat===c?'act':''}" onclick="activeCat='${c}';draw()">${c}</button>`).join('');
+  let sh=document.getElementById('shelves');
+  if(!sh)return;
+  let groups={};
+  for(let idx=0;idx<S.length;idx++){
+    let name=S[idx][0],price=S[idx][1],cat=S[idx][2];
+    if(activeCat!=='Все'&&cat!==activeCat)continue;
+    if(q&&name.toLowerCase().indexOf(q)===-1&&cat.toLowerCase().indexOf(q)===-1)continue;
+    if(!groups[cat])groups[cat]=new Array();
+    groups[cat].push({name,price});
+  }
+  let html='';
+  for(let cat in groups){
+    html+=`<div class="shelf"><h3 class="stitle">${cat}</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px">`;
+    let list=groups[cat];
+    for(let k=0;k<list.length;k++){
+      let it=list[k],w=cart[it.name]||0,safe=it.name.replace(/'/g,"\\'");
