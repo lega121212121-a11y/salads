@@ -64,7 +64,6 @@ function applySettings(){
   }
 }
 applySettings();
-
 var authMode='reg';
 function initO(){
   var u=JSON.parse(localStorage.getItem('vu'))||{};
@@ -130,6 +129,7 @@ function draw(){
   if(cb)cb.innerHTML=cats.map(function(c){return '<button class="cbtn '+(activeCat===c?'act':'')+'" onclick="activeCat=\''+c+'\';draw()">'+c+'</button>'}).join('');
   var sh=document.getElementById('shelves');
   if(!sh)return;
+  sh.innerHTML='';
   var groups={};
   for(var idx=0;idx<S.length;idx++){
     var row=S.at(idx),name=row.at(0),price=row.at(1),cat=row.at(2);
@@ -138,9 +138,102 @@ function draw(){
     if(!groups[cat])groups[cat]=new Array();
     groups[cat].push({name:name,price:price});
   }
-  var html='';
+  var hasAny=false;
   for(var cName in groups){
-    html+='<div class="shelf"><h3 class="stitle">'+cName+'</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px">';
+    hasAny=true;
+    var shelf=document.createElement('div');shelf.className='shelf';
+    var h3=document.createElement('h3');h3.className='stitle';h3.textContent=cName;
+    var grid=document.createElement('div');
+    grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px';
     var list=groups[cName];
     for(var k=0;k<list.length;k++){
-      var it=list.at(k),w=cart[it.name]||0,safe=it.name.replace(/'/g,"\\'");
+      (function(it){
+        var w=cart[it.name]||0;
+        var card=document.createElement('div');
+        card.style.cssText='background:#fff;border:1.5px solid '+(w>0?'var(--a)':'var(--b)')+';border-radius:18px;padding:16px;box-shadow:var(--sh);display:flex;flex-direction:column;justify-content:space-between;gap:12px';
+        var top=document.createElement('div');
+        top.innerHTML='<div style="font-weight:800;font-size:1.05rem">'+it.name+'</div><div style="color:var(--pd);font-weight:700;font-size:.92rem;margin-top:2px">'+it.price+' ₽ <span style="color:var(--m);font-weight:400;font-size:.82rem">/ 100 г</span></div>';
+        var ctrl=document.createElement('div');
+        ctrl.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--bg);padding:6px;border-radius:12px';
+        var bMinus=document.createElement('button');bMinus.className='qbtn';bMinus.textContent='−';bMinus.onclick=function(){chgW(it.name,-50)};
+        var inp=document.createElement('input');inp.type='number';inp.min='0';inp.step='50';inp.value=w;
+        inp.style.cssText='width:72px;text-align:center;border:1px solid var(--b);border-radius:8px;padding:4px;font:700 .9rem inherit';
+        inp.onchange=function(){setW(it.name,this.value)};
+        var unit=document.createElement('span');unit.style.cssText='font-size:.8rem;color:var(--m)';unit.textContent='г';
+        var bPlus=document.createElement('button');bPlus.className='qbtn';bPlus.textContent='+';bPlus.onclick=function(){chgW(it.name,50)};
+        ctrl.append(bMinus,inp,unit,bPlus);
+        card.append(top,ctrl);
+        grid.appendChild(card);
+      })(list.at(k));
+    }
+    shelf.append(h3,grid);
+    sh.appendChild(shelf);
+  }
+  if(!hasAny)sh.innerHTML='<p style="text-align:center;color:var(--m)">Ничего не найдено по вашему запросу.</p>';
+  updCart();
+}
+
+function chgW(n,d){var next=Math.max(0,(cart[n]||0)+d);if(next===0)delete cart[n];else cart[n]=next;draw()}
+function setW(n,v){var num=Math.max(0,parseInt(v,10)||0);if(num===0)delete cart[n];else cart[n]=num;draw()}
+
+function updCart(){
+  var ci=document.getElementById('ci');if(!ci)return;
+  var keys=Object.keys(cart);
+  if(!keys.length){ci.textContent='Корзина пока пуста. Выберите салаты на полочках выше.';return}
+  ci.innerHTML='';
+  var total=0;
+  for(var i=0;i<keys.length;i++){
+    (function(name){
+      var item=S.find(function(x){return x.at(0)===name});if(!item)return;
+      var w=cart[name],sum=Math.round((item.at(1)*w)/100);total+=sum;
+      var row=document.createElement('div');row.className='citem';
+      var left=document.createElement('span');left.innerHTML='<b>'+name+'</b> ('+w+' г)';
+      var right=document.createElement('span');right.innerHTML='<b>'+sum+' ₽</b> ';
+      var del=document.createElement('button');del.className='qbtn';del.style.cssText='margin-left:6px;color:var(--p)';del.textContent='✕';
+      del.onclick=function(){setW(name,0)};
+      right.appendChild(del);row.append(left,right);ci.appendChild(row);
+    })(keys.at(i));
+  }
+  var payEl=document.querySelector('input[name="pay"]:checked');
+  var payType=payEl?payEl.value:'cash';
+  var totDiv=document.createElement('div');
+  totDiv.style.cssText='display:flex;justify-content:space-between;align-items:center;padding-top:12px;font-size:1.1rem;font-weight:800';
+  totDiv.innerHTML='<span>Итого:</span><span>'+total+' ₽</span>';
+  ci.appendChild(totDiv);
+  if(payType==='card'){
+    var pre=document.createElement('div');
+    pre.style.cssText='font-size:.85rem;color:var(--pd);margin-top:4px;font-weight:600';
+    pre.textContent='Предоплата 50% сейчас: '+Math.ceil(total/2)+' ₽ (остаток у киоска: '+Math.floor(total/2)+' ₽)';
+    ci.appendChild(pre);
+  }
+}
+if(document.getElementById('q'))document.getElementById('q').oninput=draw;
+
+function toggleDrop(id){var el=document.getElementById(id);if(el)el.style.display=el.style.display==='none'?'flex':'none'}
+function pickKiosk(el){var b=document.getElementById('kioskBtn');if(b)b.firstElementChild.textContent='📍 '+el.value;document.getElementById('kioskList').style.display='none'}
+function pickPay(el){
+  var b=document.getElementById('payBtn'),n=document.getElementById('pnote');
+  if(el.value==='cash'){if(b)b.firstElementChild.textContent='💵 Наличными — оплата только у киоска';if(n)n.innerHTML='💵 <b>Наличными:</b> оплата только у киоска при получении.'}
+  else{if(b)b.firstElementChild.textContent='💳 Картой — 50% сейчас, остаток у киоска';if(n)n.innerHTML='💳 <b>Картой:</b> часть заказа (50%) сейчас, остаток при получении у киоска.'}
+  document.getElementById('payList').style.display='none';updCart();
+}
+function sendOrder(){
+  var keys=Object.keys(cart);if(!keys.length)return alert('Сначала выберите хотя бы один салат на полочках выше!');
+  var kioskEl=document.querySelector('input[name="kiosk"]:checked');
+  var kiosk=kioskEl?kioskEl.value:'Киоск № 9';
+  var payEl=document.querySelector('input[name="pay"]:checked');
+  var pay=(payEl&&payEl.value==='card')?'Картой (50% предоплата)':'Наличными у киоска';
+  var cm=(document.getElementById('cm')?document.getElementById('cm').value:'').trim();
+  var cur=getCurUser(),user=cur?cur.l:'Гость',total=0,lines=new Array();
+  for(var i=0;i<keys.length;i++){
+    var name=keys.at(i),item=S.find(function(x){return x.at(0)===name});if(!item)continue;
+    var w=cart[name],sum=Math.round((item.at(1)*w)/100);total+=sum;
+    lines.push('• '+name+' — '+w+' г ('+sum+' ₽)');
+  }
+  var txt='🥗 НОВЫЙ ПРЕДЗАКАЗ (Воронеж)\n👤 Клиент: '+user+'\n📍 Точка: '+kiosk+'\n💳 Оплата: '+pay+'\n\nСостав:\n'+lines.join('\n')+'\n\n💰 Итого: '+total+' ₽'+(cm?'\n💬 Комментарий: '+cm:'');
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});
+  alert('Заказ сформирован и скопирован! Сейчас откроется чат техподдержки.');
+  window.open(SUP,'_blank');
+}
+
+function getRevs(){try{var r=JSON.parse(localStorage.getItem('vrn_revs'));return Array.isArray(r)?r:new Array()}catch(e){return new Array()}}
