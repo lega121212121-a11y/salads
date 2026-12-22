@@ -136,3 +136,164 @@ footer{background:#1d1e22;color:rgba(255,255,255,.75);text-align:center;padding:
     <p class="ss">Выберите салаты, способ оплаты и киоск получения</p>
     <div class="box">
       <div class="clist"><b>Выбранные салаты:</b><div id="ci" style="margin-top:6px;color:var(--m)">Пока ничего не выбрано.</div></div>
+      <div class="fg">
+        <label>Ваше имя или аккаунт</label>
+        <input id="cn" placeholder="Например: Алексей">
+      </div>
+      <div class="fg">
+        <label>Выберите киоск в Воронеже (08:00 – 19:00)</label>
+        <div class="rgroup">
+          <label class="ropt"><input type="radio" name="kiosk" value="Киоск № 9 — ул. 9 Января (у школы № 57)" checked> Киоск № 9 — ул. 9 Января (рынок у школы № 57)</label>
+          <label class="ropt"><input type="radio" name="kiosk" value="Киоск № 56 — ул. Танеева"> Киоск № 56 — ул. Танеева</label>
+          <label class="ropt"><input type="radio" name="kiosk" value="Киоск № 73 — ул. Моисеева"> Киоск № 73 — ул. Моисеева</label>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Способ и время оплаты</label>
+        <div class="rgroup">
+          <label class="ropt"><input type="radio" name="pay" value="cash" checked onchange="updPay()"> 💵 Наличными — оплата только у киоска, когда забираете заказ</label>
+          <label class="ropt"><input type="radio" name="pay" value="card" onchange="updPay()"> 💳 Картой — часть заказа (50%) сейчас, остальное у киоска при получении</label>
+        </div>
+      </div>
+      <div class="pnote" id="pnote">💵 <b>Наличными:</b> оплата только у киоска, когда забираете заказ.</div>
+      <div class="fg">
+        <label>Комментарий (вес, время до 19:00, острота)</label>
+        <textarea id="cm" rows="3" placeholder="Например: 300 г спаржи и 200 г моркови, заберу к 18:00"></textarea>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <button type="button" class="btn ba" onclick="sendOrder()">💬 Написать техподдержке</button>
+        <a href="tel:+79000000000" class="btn bp">📞 Позвонить для предзаказа</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <h2 class="st">Отзывы покупателей</h2>
+    <p class="ss">Оставьте комментарий о наших салатах и киосках в Воронеже</p>
+    <div style="max-width:740px;margin:0 auto">
+      <form class="box" id="rf">
+        <div class="fgrid">
+          <div class="fg"><label>Ваше имя</label><input id="rn" required placeholder="Как вас зовут?"></div>
+          <div class="fg"><label>Оценка (от 1 до 5)</label><input id="rr" type="number" min="1" max="5" value="5" required></div>
+        </div>
+        <div class="fg"><label>Ваш комментарий</label><textarea id="rt" rows="3" required placeholder="Напишите ваш отзыв..."></textarea></div>
+        <button type="submit" class="btn bp">Оставить комментарий</button>
+      </form>
+      <div id="rl"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><b style="color:#fff">Воронеж — Корейские салаты</b></p>
+  <p style="margin-top:6px">Киоск № 9 (ул. 9 Января) • Киоск № 56 (ул. Танеева) • Киоск № 73 (ул. Моисеева) • 08:00 – 19:00</p>
+</footer>
+
+<script>
+setTimeout(function(){document.getElementById('intro').classList.add('hide');},4500);
+var SUP="https://max.ru";
+var authMode='reg';
+function openAuth(m){switchTab(m);document.getElementById('authModal').classList.add('open');}
+function closeAuth(){document.getElementById('authModal').classList.remove('open');}
+function switchTab(m){
+  authMode=m;
+  document.getElementById('tabReg').className=m==='reg'?'tab act':'tab';
+  document.getElementById('tabLog').className=m==='log'?'tab act':'tab';
+  document.getElementById('authSubmitBtn').textContent=m==='reg'?'Создать аккаунт':'Войти';
+}
+function renderUser(){
+  var u=JSON.parse(localStorage.getItem('vrn_u')),b=document.getElementById('authBar');
+  if(u){
+    b.innerHTML='<span class="badge">👤 '+u.l+'</span> <button class="ab" onclick="logoutUser()">Выйти</button>';
+    document.getElementById('cn').value=u.l;
+    document.getElementById('rn').value=u.l;
+  }else{b.innerHTML='<button class="ab" onclick="openAuth(\'reg\')">👤 Регистрация / Вход</button>';}
+}
+function logoutUser(){localStorage.removeItem('vrn_u');renderUser();}
+document.getElementById('authForm').onsubmit=function(e){
+  e.preventDefault();
+  var l=document.getElementById('authLogin').value.trim(),p=document.getElementById('authPass').value.trim(),us=JSON.parse(localStorage.getItem('vrn_us'))||{};
+  if(authMode==='reg'){
+    if(us[l]){alert('Аккаунт уже есть! Нажмите «Вход».');return;}
+    us[l]=p;localStorage.setItem('vrn_us',JSON.stringify(us));
+  }else if(!us[l]||us[l]!==p){alert('Неверные данные входа.');return;}
+  localStorage.setItem('vrn_u',JSON.stringify({l:l}));e.target.reset();closeAuth();renderUser();
+};
+renderUser();
+
+var S=[
+  ["Грузди",150],["Опята",150],["Маслята",150],["Шампиньоны",150],["Гребешки",150],["Кораллы",150],
+  ["Кукуруза",150],["Цветная кап.",120],["Брокколи",120],["Баклажаны вял.",65],["Баклажаны хе",80],
+  ["Баклажаны грибы",100],["Кабачки",100],["Спаржа",95],["Фунчоза",50],["Морковь",70],
+  ["Помидоры",100],["Огурцы битые",100],["Огурцы бочка",35],["Капуста кислая",35],["Капуста сладкая",35],
+  ["Морская",70],["Морская витамин",70],["Помидоры бочка",35],["Перец черри",350],["Осьминожки",350],
+  ["Кальмары",250],["Креветки",350],["Рыба хе",150],["Сельдь",150],["Уши",150],["Рубец",150],
+  ["Язык Хе",200],["Перец халапеньо",100],["Мясо соевое",70],["Провансаль",80],["Шафран",70],
+  ["Гурьевская",70],["Ким чи",90],["Витаминный",70],["Весенний",80],["Лечо",100],["Дайкон",90],
+  ["Чука",150],["Креветка сурими",200],["Перец",70],["Голубцы",70],["Курица Хе",200]
+];
+
+function draw(a){
+  document.getElementById('mg').innerHTML=a.map(function(x){
+    return '<div class="card"><div class="ct">'+x[0]+'</div><div class="cf"><div class="pr">'+x[1]+' ₽ <span>/ 100 г</span></div><button type="button" class="abtn" onclick="add(\''+x[0]+'\','+x[1]+')">+ В заказ</button></div></div>';
+  }).join('');
+}
+draw(S);
+document.getElementById('q').oninput=function(e){
+  var v=e.target.value.toLowerCase();
+  draw(S.filter(function(x){return x[0].toLowerCase().indexOf(v)>-1;}));
+};
+
+var cart=[];
+function getTot(){var s=0;for(var i=0;i<cart.length;i++)s+=cart[i].p*cart[i].q;return s;}
+function add(n,p){var f=cart.find(function(x){return x.n===n;});f?f.q++:cart.push({n:n,p:p,q:1});upd();}
+function del(i){cart.splice(i,1);upd();}
+function upd(){
+  var el=document.getElementById('ci'),s=getTot();
+  if(!cart.length){el.innerHTML='Пока ничего не выбрано.';updPay();return;}
+  el.innerHTML=cart.map(function(x,i){
+    return '<div class="citem"><span>'+x.n+' — <b>'+(x.q*100)+' г</b> ('+(x.p*x.q)+' ₽)</span><button type="button" style="border:none;background:none;color:var(--p);font-weight:700;cursor:pointer" onclick="del('+i+')">✕</button></div>';
+  }).join('')+'<div style="margin-top:8px;font-weight:800;color:var(--pd)">Итого: ~'+s+' ₽</div>';
+  updPay();
+}
+function updPay(){
+  var r=document.querySelector('input[name="pay"]:checked').value,n=document.getElementById('pnote'),s=getTot();
+  if(r==='cash'){
+    n.innerHTML='💵 <b>Наличными:</b> оплата только у киоска, когда забираете заказ.'+(s?' К оплате у киоска: <b>~'+s+' ₽</b>.':'');
+  }else{
+    var h=Math.ceil(s/2);
+    n.innerHTML='💳 <b>Картой:</b> часть заказа (50%) сейчас, остальное у киоска при получении.'+(s?' Сейчас: <b>~'+h+' ₽</b>, у киоска: <b>~'+(s-h)+' ₽</b>.':'');
+  }
+}
+function sendOrder(){
+  var k=document.querySelector('input[name="kiosk"]:checked').value;
+  var r=document.querySelector('input[name="pay"]:checked').value;
+  var pay=r==='cash'?'Наличными при получении у киоска':'Картой (50% сейчас, остаток у киоска при получении)';
+  var list=cart.length?cart.map(function(x){return '• '+x.n+' ('+(x.q*100)+' г)';}).join('\n'):'Указан в комментарии';
+  var txt='Предзаказ (Воронеж):\nАккаунт/Имя: '+(document.getElementById('cn').value||'Покупатель')+'\nТочка: '+k+'\nОплата: '+pay+'\nЗаказ:\n'+list+'\nКомментарий: '+(document.getElementById('cm').value||'нет');
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});
+  alert('Текст предзаказа скопирован! Сейчас откроется чат техподдержки.');
+  window.open(SUP,'_blank');
+}
+
+var defR=[
+  {n:"Елена К.",r:5,d:"18.12.2026",t:"Беру спаржу и морковку в киоске № 9 на 9 Января! Всё свежее."},
+  {n:"Дмитрий В.",r:5,d:"20.12.2026",t:"Заказывал заранее через поддержку, забрал на Моисеева в киоске № 73."}
+];
+function loadR(){
+  var a=JSON.parse(localStorage.getItem('vrn_r'))||defR;
+  document.getElementById('rl').innerHTML=a.map(function(x){
+    var st='★★★★★'.slice(0,x.r||5);
+    return '<div class="ccard"><div class="chead"><span>'+x.n+'</span><span>'+x.d+'</span></div><div style="color:#ff9f1c;margin-bottom:5px">'+st+'</div><div>'+x.t+'</div></div>';
+  }).join('');
+}
+document.getElementById('rf').onsubmit=function(e){
+  e.preventDefault();
+  var a=JSON.parse(localStorage.getItem('vrn_r'))||defR.slice();
+  a.unshift({n:document.getElementById('rn').value,r:parseInt(document.getElementById('rr').value)||5,d:new Date().toLocaleDateString('ru-RU'),t:document.getElementById('rt').value});
+  localStorage.setItem('vrn_r',JSON.stringify(a));e.target.reset();loadR();
+};
+loadR();
+</script>
+</body>
+</html>
