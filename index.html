@@ -5,55 +5,125 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Воронеж — Корейские салаты</title>
 <style>
-:root{--p:#e63946;--pd:#b81421;--a:#ff7b00;--bg:#fffaf5;--t:#1d1e22;--b:#f0e6dc}
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:sans-serif;background:var(--bg);color:var(--t);line-height:1.4}
-#intro{position:fixed;inset:0;background:#1a0507;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;cursor:pointer;transition:.5s}
-#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
-.fab{position:fixed;right:20px;bottom:20px;width:60px;height:60px;background:var(--a);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 4px 15px rgba(0,0,0,.3);z-index:900}
-header{background:linear-gradient(135deg,var(--pd),var(--a));color:#fff;padding:20px;text-align:center;border-radius:0 0 25px 25px}
-.top{display:flex;justify-content:space-between;max-width:1000px;margin:0 auto 15px;align-items:center}
-.otag{background:#ffd60a;color:#000;font-weight:800;font-size:11px;padding:2px 6px;border-radius:10px;margin-left:5px}
-.btn{padding:10px 18px;border-radius:12px;font-weight:700;border:none;cursor:pointer;text-decoration:none;display:inline-block}
-.bw{background:#fff;color:var(--pd)}.bp{background:var(--p);color:#fff}.ba{background:var(--a);color:#fff}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:950;display:none;align-items:center;justify-content:center}.modal.open{display:flex}
-.mcard{background:#fff;padding:25px;border-radius:20px;width:90%;max-width:350px;position:relative}
-.wrap{max-width:1000px;margin:0 auto;padding:20px}section{margin-bottom:40px}
-.cats{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:15px 0}
-.cbtn{background:#fff;border:1px solid #ccc;padding:6px 12px;border-radius:15px;cursor:pointer}.cbtn.act{background:var(--p);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:10px}
-.card{background:#fff;padding:12px;border-radius:12px;border:1px solid var(--b);display:flex;flex-direction:column;justify-content:space-between}
-.box{background:#fff;padding:20px;border-radius:20px;border:1px solid var(--b);max-width:600px;margin:0 auto}
-.citem{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #eee;flex-wrap:wrap;gap:5px}
-input,textarea{width:100%;padding:8px;margin:5px 0 10px;border:1px solid #ccc;border-radius:8px}
-.qinp{width:55px;padding:2px;margin:0;text-align:center}.qbtn{padding:2px 7px;cursor:pointer}
+:root{--p:#e63946;--pd:#b81421;--a:#ff7b00;--bg:#fcf8f3;--card:#fff;--t:#1c1d21;--m:#6c757d;--b:#efe5d8;--sh:0 10px 28px rgba(28,29,33,.06)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--t);line-height:1.5;overflow-x:hidden}
+
+/* СТАРТОВАЯ АНИМАЦИЯ */
+#intro{position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,#3d0a0e,#090102);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;cursor:pointer;transition:.7s}
+#intro.hide{opacity:0;visibility:hidden;transform:scale(1.05);pointer-events:none}
+.ic{font-size:clamp(2.5rem,8vw,5rem);font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:14px;filter:blur(10px);opacity:0;animation:c1 1.1s forwards;text-shadow:0 0 30px rgba(255,123,0,.7)}
+.is{font-size:clamp(1.3rem,4.5vw,2.5rem);font-weight:800;color:#ff9f1c;margin-top:8px;opacity:0;transform:translateY(18px);animation:c2 .9s .45s forwards}
+.il{width:0;height:3px;background:linear-gradient(90deg,transparent,#ff7b00,#ffba08,#ff7b00,transparent);margin:20px auto;animation:c3 .9s .75s forwards}
+.isk{position:absolute;bottom:32px;font-size:.88rem;color:rgba(255,255,255,.8);background:rgba(255,255,255,.1);padding:8px 18px;border-radius:50px}
+@keyframes c1{to{opacity:1;letter-spacing:5px;filter:blur(0)}}
+@keyframes c2{to{opacity:1;transform:translateY(0)}}
+@keyframes c3{to{width:min(300px,70vw)}}
+
+/* ОРАНЖЕВЫЙ КРУЖОК ТЕХПОДДЕРЖКИ */
+.fab{position:fixed;right:22px;bottom:22px;width:62px;height:62px;background:linear-gradient(135deg,#ff8800,#ff5500);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 8px 24px rgba(255,102,0,.5);z-index:9000;transition:.2s;animation:fabp 2s infinite}
+.fab:hover{transform:scale(1.1)}
+.fab svg{width:28px;height:28px;fill:currentColor}
+@keyframes fabp{0%{box-shadow:0 0 0 0 rgba(255,115,0,.6)}70%{box-shadow:0 0 0 15px rgba(255,115,0,0)}100%{box-shadow:0 0 0 0 rgba(255,115,0,0)}}
+
+/* ШАПКА */
+header{background:linear-gradient(135deg,#9e0b16 0%,#e63946 52%,#ff7b00 100%);color:#fff;padding:22px 20px 56px;text-align:center;border-radius:0 0 36px 36px;box-shadow:0 14px 36px rgba(230,57,70,.22)}
+.topbar{max-width:1120px;margin:0 auto 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.badge{background:rgba(255,255,255,.18);backdrop-filter:blur(6px);padding:7px 16px;border-radius:50px;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.otag{background:#ffd60a;color:#1c1d21;font-weight:800;font-size:.72rem;padding:2px 8px;border-radius:50px;text-transform:uppercase;letter-spacing:.5px}
+.ab{background:rgba(0,0,0,.25);color:#fff;border:1px solid rgba(255,255,255,.4);padding:7px 15px;border-radius:50px;font:600 .85rem inherit;cursor:pointer;transition:.2s}
+.ab:hover{background:rgba(0,0,0,.4)}
+header h1{font-size:clamp(1.9rem,5vw,3.1rem);font-weight:800;margin-bottom:10px;letter-spacing:-.5px}
+header p{max-width:620px;margin:0 auto 26px;opacity:.95;font-size:1.02rem}
+.hbtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:14px;font:700 .95rem inherit;text-decoration:none;border:none;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.bw{background:#fff;color:var(--pd);box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.bo{background:rgba(255,255,255,.16);color:#fff;border:2px solid rgba(255,255,255,.75)}
+.bp{background:var(--p);color:#fff;box-shadow:0 6px 16px rgba(230,57,70,.25)}
+.ba{background:linear-gradient(135deg,#ff8800,#ff6200);color:#fff;box-shadow:0 6px 16px rgba(255,123,0,.3)}
+
+/* МОДАЛКА АВТОРИЗАЦИИ */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);z-index:9500;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.mcard{background:#fff;border-radius:24px;padding:28px;max-width:400px;width:100%;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mclose{position:absolute;right:18px;top:14px;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--m)}
+.tabs{display:flex;gap:8px;margin-bottom:18px;background:var(--bg);padding:5px;border-radius:12px}
+.tab{flex:1;padding:9px;border:none;background:none;border-radius:9px;font:700 .9rem inherit;cursor:pointer;color:var(--m)}
+.tab.act{background:#fff;color:var(--pd);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+
+/* КОНТЕЙНЕР И ЗАГОЛОВКИ */
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:48px 0}
+.st{text-align:center;font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:800;margin-bottom:8px}
+.ss{text-align:center;color:var(--m);margin-bottom:26px;font-size:.96rem}
+
+/* ПОИСК И ПОЛОЧКИ */
+.sbar{max-width:480px;margin:0 auto 20px}
+.sbar input{width:100%;padding:14px 20px;border-radius:16px;border:2px solid var(--b);font:inherit;outline:none;background:#fff;box-shadow:var(--sh);transition:.2s}
+.sbar input:focus{border-color:var(--a)}
+.cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:32px}
+.cbtn{background:#fff;border:1.5px solid var(--b);padding:9px 16px;border-radius:50px;font:600 .88rem inherit;cursor:pointer;color:var(--t);transition:.2s}
+.cbtn:hover{border-color:var(--a)}
+.cbtn.act{background:var(--p);color:#fff;border-color:var(--p);box-shadow:0 4px 12px rgba(230,57,70,.3)}
+.shelf{margin-bottom:36px}
+.stitle{font-size:1.3rem;font-weight:800;margin-bottom:16px;padding-left:14px;border-left:5px solid var(--a);display:flex;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--b);border-radius:18px;padding:18px;box-shadow:var(--sh);display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#ffd1a6}
+.ct{font-size:1.05rem;font-weight:700;margin-bottom:12px}
+.cf{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px dashed var(--b)}
+.pr{font-weight:800;font-size:1.12rem;color:var(--pd)}
+.pr span{font-size:.8rem;font-weight:400;color:var(--m)}
+.abtn{background:#fff1e6;color:#d95d00;border:none;padding:8px 14px;border-radius:10px;font:700 .86rem inherit;cursor:pointer;transition:.2s}
+.abtn:hover{background:var(--a);color:#fff}
+
+/* КИОСКИ */
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.kcard{background:#fff;border-radius:22px;padding:26px;border:1.5px solid var(--b);box-shadow:var(--sh)}
+.knum{display:inline-block;background:var(--p);color:#fff;font-weight:800;font-size:.82rem;padding:5px 14px;border-radius:50px;margin-bottom:12px}
+.kcard h3{font-size:1.2rem;margin-bottom:6px}
+.kcard p{color:var(--m);font-size:.94rem;margin-bottom:12px}
+
+/* ФОРМА ПРЕДЗАКАЗА И ОТЗЫВЫ */
+.box{background:#fff;border-radius:26px;padding:30px;border:1px solid var(--b);box-shadow:var(--sh);max-width:740px;margin:0 auto}
+.clist{background:var(--bg);border-radius:16px;padding:16px;margin-bottom:20px;font-size:.94rem;border:1px solid var(--b)}
+.citem{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #eadfd2}
+.citem:last-child{border:none}
+.qctrl{display:inline-flex;align-items:center;gap:6px}
+.qbtn{background:#fff;border:1.5px solid var(--b);padding:5px 10px;border-radius:8px;font:700 .84rem inherit;cursor:pointer;transition:.15s}
+.qbtn:hover{background:var(--a);color:#fff;border-color:var(--a)}
+.qinp{width:72px;padding:5px 6px;border:1.5px solid var(--b);border-radius:8px;text-align:center;font:700 .88rem inherit}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.fgrid{grid-template-columns:1fr}}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.fg label{font-weight:700;font-size:.9rem}
+.fg input,.fg textarea{padding:12px 15px;border-radius:12px;border:1.5px solid var(--b);font:inherit;outline:none;background:#fff;transition:.2s}
+.fg input:focus,.fg textarea:focus{border-color:var(--a)}
+.rgroup{display:flex;flex-direction:column;gap:8px}
+.ropt{display:flex;align-items:center;gap:10px;padding:12px 15px;border:1.5px solid var(--b);border-radius:12px;cursor:pointer;font-size:.94rem;transition:.15s}
+.ropt:hover{border-color:var(--a);background:#fffcf9}
+.pnote{background:#fff4e6;border-left:4px solid var(--a);padding:13px 15px;border-radius:10px;font-size:.9rem;margin-bottom:18px;color:#5c3d1e}
+.ccard{background:#fff;padding:20px;border-radius:18px;border:1px solid var(--b);margin-top:16px;box-shadow:0 4px 14px rgba(0,0,0,.03)}
+.chead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:700}
+.chead span:last-child{font-weight:400;font-size:.82rem;color:var(--m)}
+footer{background:#1c1d21;color:rgba(255,255,255,.75);text-align:center;padding:32px 20px;margin-top:40px;font-size:.92rem}
 </style>
 </head>
 <body>
-<div id="intro" onclick="this.classList.add('hide')"><h1 style="font-size:3rem;letter-spacing:4px">ВОРОНЕЖ</h1><h2 style="color:#ff9f1c">корейские салаты</h2><p style="margin-top:20px;opacity:.7">Нажмите, чтобы пропустить</p></div>
-<a href="https://max.ru" target="_blank" class="fab">💬</a>
-<div class="modal" id="authM"><div class="mcard"><button onclick="closeA()" style="position:absolute;right:15px;top:10px;border:none;background:none;font-size:18px;cursor:pointer">✕</button><h3 id="aTitle">Вход / Регистрация</h3><form id="aForm"><input id="aLog" required placeholder="Почта, телефон или логин"><input type="password" id="aPass" required placeholder="Пароль"><button type="submit" class="btn bp" style="width:100%">Продолжить</button></form></div></div>
-<header>
-  <div class="top"><span>📍 Воронеж (08:00–19:00)</span><div id="uBar"><button class="btn bw" style="padding:5px 12px;font-size:13px" onclick="openA()">👤 Войти</button></div></div>
-  <h1>Корейские салаты в Воронеже</h1>
-  <div style="margin-top:15px"><a href="#menu" class="btn bw">🥗 Меню</a> <a href="#order" class="btn bp" style="border:1px solid #fff">🛒 Предзаказ</a></div>
-</header>
-<div class="wrap">
-  <section id="menu"><h2 style="text-align:center">Меню по полочкам (цена за 100 г)</h2><input id="q" placeholder="🔍 Поиск салата..."><div class="cats" id="cBar"></div><div id="sh"></div></section>
-  <section id="kiosks"><h2 style="text-align:center">Наши киоски (08:00 – 19:00)</h2><div class="grid"><div class="card"><b>Киоск № 9</b><p>ул. 9 Января (у школы № 57)</p></div><div class="card"><b>Киоск № 56</b><p>ул. Танеева</p></div><div class="card"><b>Киоск № 73</b><p>ул. Моисеева</p></div></div></section>
-  <section id="order"><h2 style="text-align:center;margin-bottom:15px">Оформление предзаказа</h2><div class="box"><div id="ci" style="background:var(--bg);padding:10px;border-radius:10px;margin-bottom:10px">Корзина пуста</div><input id="cn" placeholder="Ваше имя"><label><input type="radio" name="k" value="Киоск № 9 (9 Января)" checked style="width:auto"> Киоск № 9 (9 Января)</label><br><label><input type="radio" name="k" value="Киоск № 56 (Танеева)" style="width:auto"> Киоск № 56 (Танеева)</label><br><label><input type="radio" name="k" value="Киоск № 73 (Моисеева)" style="width:auto"> Киоск № 73 (Моисеева)</label><hr style="margin:10px 0"><label><input type="radio" name="p" value="cash" checked onchange="updP()" style="width:auto"> 💵 Наличными (только у киоска)</label><br><label><input type="radio" name="p" value="card" onchange="updP()" style="width:auto"> 💳 Картой (50% сейчас, остальное у киоска)</label><div id="pn" style="background:#fff4e6;padding:8px;margin:10px 0;font-size:13px"></div><textarea id="cm" placeholder="Комментарий к заказу..."></textarea><button class="btn ba" onclick="send()">💬 В чат</button> <a href="tel:+79525474360" class="btn bp">📞 Позвонить</a></div></section>
-  <section id="rev"><h2 style="text-align:center;margin-bottom:15px">Отзывы</h2><div class="box"><form id="rf"><input id="rn" required placeholder="Ваше имя"><input id="rr" type="number" min="1" max="5" value="5" required><textarea id="rt" required placeholder="Ваш отзыв"></textarea><button class="btn bp">Отправить</button></form><div id="rl" style="margin-top:15px"></div></div></section>
+
+<div id="intro" onclick="this.classList.add('hide')">
+  <div class="ic">Воронеж</div>
+  <div class="is">корейские салаты</div>
+  <div class="il"></div>
+  <div class="isk">Нажмите в любое место экрана, чтобы пропустить</div>
 </div>
-<script>
-setTimeout(()=>document.getElementById('intro').classList.add('hide'),4000);
-const SUP="https://max.ru";
-let us=JSON.parse(localStorage.getItem('vu'))||{};us['melodies']='121212121_1337';localStorage.setItem('vu',JSON.stringify(us));
-function openA(){document.getElementById('authM').classList.add('open')}function closeA(){document.getElementById('authM').classList.remove('open')}
-function isO(n){return n&&n.toLowerCase()==='melodies'}
-function renU(){let u=localStorage.getItem('vcu'),b=document.getElementById('uBar');if(u){b.innerHTML=`<span>👤 ${u}${isO(u)?'<span class="otag">Владелец</span>':''}</span> <button onclick="localStorage.removeItem('vcu');renU()">Выйти</button>`;document.getElementById('cn').value=u;document.getElementById('rn').value=u}else b.innerHTML=`<button class="btn bw" style="padding:5px 12px;font-size:13px" onclick="openA()">👤 Войти</button>`}
-document.getElementById('aForm').onsubmit=e=>{e.preventDefault();let l=document.getElementById('aLog').value.trim(),p=document.getElementById('aPass').value.trim(),u=JSON.parse(localStorage.getItem('vu'))||{};if(u[l]&&u[l]!==p)return alert('Неверный пароль');u[l]=p;localStorage.setItem('vu',JSON.stringify(u));localStorage.setItem('vcu',l);closeA();renU()};renU();
-const S=[["Морковь",70,"🥗 Классика"],["Спаржа",95,"🥗 Классика"],["Фунчоза",50,"🥗 Классика"],["Баклажаны вял.",65,"🥗 Классика"],["Баклажаны хе",80,"🥗 Классика"],["Баклажаны грибы",100,"🥗 Классика"],["Кабачки",100,"🥗 Классика"],["Помидоры",100,"🥗 Классика"],["Огурцы битые",100,"🥗 Классика"],["Цветная кап.",120,"🥗 Классика"],["Брокколи",120,"🥗 Классика"],["Кукуруза",150,"🥗 Классика"],["Ким чи",90,"🥗 Классика"],["Витаминный",70,"🥗 Классика"],["Весенний",80,"🥗 Классика"],["Провансаль",80,"🥗 Классика"],["Шафран",70,"🥗 Классика"],["Гурьевская",70,"🥗 Классика"],["Лечо",100,"🥗 Классика"],["Дайкон",90,"🥗 Классика"],["Перец",70,"🥗 Классика"],["Перец халапеньо",100,"🥗 Классика"],["Перец черри",350,"🥗 Классика"],["Мясо соевое",70,"🥗 Классика"],["Голубцы",70,"🥗 Классика"],["Грузди",150,"🍄 Грибы"],["Опята",150,"🍄 Грибы"],["Маслята",150,"🍄 Грибы"],["Шампиньоны",150,"🍄 Грибы"],["Кораллы",150,"🍄 Грибы"],["Креветки",350,"🦐 Морепродукты"],["Креветка сурими",200,"🦐 Морепродукты"],["Кальмары",250,"🦐 Морепродукты"],["Осьминожки",350,"🦐 Морепродукты"],["Гребешки",150,"🦐 Морепродукты"],["Рыба хе",150,"🦐 Морепродукты"],["Сельдь",150,"🦐 Морепродукты"],["Морская",70,"🦐 Морепродукты"],["Морская витамин",70,"🦐 Морепродукты"],["Чука",150,"🦐 Морепродукты"],["Курица Хе",200,"🥩 Мясное"],["Язык Хе",200,"🥩 Мясное"],["Уши",150,"🥩 Мясное"],["Рубец",150,"🥩 Мясное"],["Огурцы бочка",35,"🥒 Соленья"],["Помидоры бочка",35,"🥒 Соленья"],["Капуста кислая",35,"🥒 Соленья"],["Капуста сладкая",35,"🥒 Соленья"]];
-let ac="Все",cs=["Все","🥗 Классика","🍄 Грибы","🦐 Морепродукты","🥩 Мясное","🥒 Соленья"];
-function rC(){document.getElementById('cBar').innerHTML=cs.map(c=>`<button class="cbtn ${ac===c?'act':''}" onclick="ac='${c}';rC();dr()">${c}</button>`).join('')}
-function dr(){let v=document.getElementById('q').value.toLowerCase(),f=S.filter(x=>(ac==="Все"||x[2]===ac)&&x[0].toLowerCase().includes(v)),g={};f.forEach(x=>{(g[x[2]]=g[x[2]]||[]).push(x)});let h='';for(let k in g)h+=`<h3 style="margin-top:20px">${k}</h3><div class="grid">`+g[k].map(x=>`<div class="card"><b>${x[0]}</b><div style="display:flex;justify-content:space-between;margin-top:10px"><span>${x[1]}₽</span><button class="btn ba" style="padding:4px 8px;font-size:12px" onclick="add('${x[0]}',${x[1]})">+ В заказ</button></div></div>`).join('')+`</div>`;document.getElementById('sh').innerHTML=h}
-rC();dr();document.getElementById('q').oninput=dr;
-let cart=[];function add(n,p){let f=cart.find(x=>x.n===n);f?f.g+=50:cart.push({n,p,g:100});upd()}
+
+<a href="https://max.ru" target="_blank" rel="noopener" class="fab" title="Техподдержка">
+  <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/></svg>
+</a>
+
+<div class="modal" id="authModal">
+  <div class="mcard">
+    <button class="mclose" onclick="closeAuth()">✕</button>
+    <div class="tabs">
