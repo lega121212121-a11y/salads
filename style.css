@@ -583,3 +583,38 @@ section {
   border-left: 4px solid var(--accent);
   padding: 12px 14px;
   border-radius: 10px;
+  font-size: 0.88rem;
+  margin-bottom: 16px;
+  color: #5c3d1e;
+}
+
+.ccard {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  margin-top: 14px;
+}
+
+.chead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.chead span:last-child {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+footer {
+  background: #1d1e22;
+  color: rgba(255, 255, 255, 0.75);
+  text-align: center;
+  padding: 28px 20px;
+  margin-top: 30px;
+  font-size: 0.9rem;
+}
