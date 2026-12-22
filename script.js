@@ -236,4 +236,4 @@ function sendOrder(){
   window.open(SUP,'_blank');
 }
 
-function getRevs(){try{var r=JSON.parse(localStorage.getItem('vrn_revs'));return Array.isArray(r)?r:new Array()}catch(e){return new Array()}}
+function getRevs(){try{var r=JSON.parse(localStorage.getItem('vrn_revs'));return Array.isArray(r)?r:new Array()}catch(e){return new Array()}}}
