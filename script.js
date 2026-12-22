@@ -1,7 +1,6 @@
 setTimeout(()=>{let i=document.getElementById('intro');if(i)i.classList.add('hide')},4000);
 const SUP="https://max.ru";
 
-/* Новогодний снег и гирлянда */
 (function initNewYear(){
   let h=document.querySelector('header');
   if(h){
@@ -91,3 +90,48 @@ function upd(){
 }
 function updPay(){
   let r=document.querySelector('input[name="pay"]:checked').value,n=document.getElementById('pnote'),s=tot();
+  n.innerHTML=r==='cash'?`💵 <b>Наличными:</b> оплата только у киоска.${s?` К оплате: <b>~${s} ₽</b>.`:''}`:`💳 <b>Картой:</b> 50% сейчас, остаток у киоска.${s?` Сейчас: <b>~${Math.ceil(s/2)} ₽</b>, у киоска: <b>~${s-Math.ceil(s/2)} ₽</b>.`:''}`;
+}
+updPay();
+
+function sendOrder(){
+  let k=document.querySelector('input[name="kiosk"]:checked').value,r=document.querySelector('input[name="pay"]:checked').value;
+  let u=JSON.parse(localStorage.getItem('vcu'));
+  let list=cart.length?cart.map(x=>`• ${x.n} — ${fmtKg(x.g)} (${x.g} г) (~${Math.round((x.p/100)*x.g)} ₽)`).join('\n'):'• Указано в комментарии';
+  let txt=`Здравствуйте! Предзаказ (Воронеж):\n`+(u?`👤 Аккаунт: ${u.l}\n`:'')+`📍 Киоск: ${k}\n💳 Оплата: ${r==='cash'?'Наличными у киоска':'Картой (50% сейчас, остаток у киоска)'}\n🥗 Заказ:\n${list}\n💰 Итого: ~${tot()} ₽\n💬 Комментарий: ${document.getElementById('cm').value||'нет'}`;
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});
+  alert('Заказ скопирован! Сейчас откроется чат — просто нажмите «Вставить».');
+  window.open("https://max.ru"+encodeURIComponent(txt),'_blank');
+}
+
+function getRevs(){try{let d=JSON.parse(localStorage.getItem('vr'));return Array.isArray(d)?d:[]}catch(e){return []}}
+function toggleReply(idx){let f=document.getElementById('repF'+idx);if(f)f.style.display=f.style.display==='none'?'block':'none'}
+function addReply(e,idx){
+  e.preventDefault();
+  let a=getRevs();
+  let u=JSON.parse(localStorage.getItem('vcu'));
+  let name=document.getElementById('repN'+idx).value.trim()||(u?u.l:'Гость');
+  let text=document.getElementById('repT'+idx).value.trim();
+  if(!text)return;
+  if(!Array.isArray(a[idx].rep))a[idx].rep=[];
+  a[idx].rep.push({n:name,d:new Date().toLocaleDateString('ru-RU'),t:text});
+  localStorage.setItem('vr',JSON.stringify(a));
+  lR();
+}
+function lR(){
+  let a=getRevs();
+  let u=JSON.parse(localStorage.getItem('vcu'));
+  let defName=u?u.l:'';
+  document.getElementById('rl').innerHTML=a.map((x,idx)=>{
+    let reps=(x.rep||[]).map(rp=>`<div style="margin-top:8px;margin-left:16px;padding:10px 12px;background:#fffaf5;border-left:3px solid #ff7b00;border-radius:10px;font-size:.9rem"><div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:3px"><span>↳ ${rp.n}${isO(rp.n)?' <span class="otag">Владелец</span>':''}</span><span style="font-weight:400;font-size:.78rem;color:#6c757d">${rp.d}</span></div><div>${rp.t}</div></div>`).join('');
+    return `<div class="ccard"><div class="chead"><span>${x.n}${isO(x.n)?' <span class="otag">Владелец</span>':''}</span><span>${x.d}</span></div><div style="color:#ff9f1c;margin-bottom:4px">${'★'.repeat(x.r||5)}</div><p>${x.t}</p>${reps}<div style="margin-top:10px"><button type="button" onclick="toggleReply(${idx})" style="background:none;border:none;color:#e56b00;font-weight:700;font-size:.85rem;cursor:pointer">💬 Ответить</button></div><form id="repF${idx}" onsubmit="addReply(event,${idx})" style="display:none;margin-top:10px;background:#fffaf5;padding:10px;border-radius:12px"><input id="repN${idx}" value="${defName}" required placeholder="Ваше имя" style="width:100%;padding:8px;border:1px solid #f0e6dc;border-radius:8px;margin-bottom:6px"><textarea id="repT${idx}" rows="2" required placeholder="Текст ответа..." style="width:100%;padding:8px;border:1px solid #f0e6dc;border-radius:8px;margin-bottom:6px"></textarea><button type="submit" class="btn ba" style="padding:7px 14px;font-size:.85rem">Отправить ответ</button></form></div>`;
+  }).join('');
+}
+document.getElementById('rf').onsubmit=e=>{
+  e.preventDefault();
+  let a=getRevs();
+  a.unshift({n:document.getElementById('rn').value.trim(),r:parseInt(document.getElementById('rr').value)||5,d:new Date().toLocaleDateString('ru-RU'),t:document.getElementById('rt').value.trim(),rep:[]});
+  localStorage.setItem('vr',JSON.stringify(a));e.target.reset();renU();lR();
+};
+document.querySelectorAll('a.fab').forEach(el=>el.href="https://max.ru");
+lR();
