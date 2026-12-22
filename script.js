@@ -1,4 +1,4 @@
-setTimeout(function(){var i=document.getElementById('intro');if(i)i.classList.add('hide');},4500);
+setTimeout(function(){var i=document.getElementById('intro');if(i)i.classList.add('hide');},4000);
 var SUP="https://max.ru";
 
 var authMode='reg';
@@ -67,6 +67,28 @@ var S=[
 
 var activeCat="Все";
 var cats=["Все","🥗 Классика и овощи","🍄 Грибы","🦐 Морепродукты и рыба","🥩 Мясные закуски","🥒 Бочковые соленья"];
+var cart=[];
+
+function getGrams(name){
+  var f=cart.find(function(x){return x.n===name;});
+  return f?f.g:0;
+}
+function chgByName(name,price,delta){
+  var f=cart.find(function(x){return x.n===name;});
+  if(f){
+    f.g+=delta;
+    if(f.g<=0)cart=cart.filter(function(x){return x.n!==name;});
+  }else if(delta>0){
+    cart.push({n:name,p:price,g:delta});
+  }
+  draw();upd();
+}
+function setByName(name,price,val){
+  var num=parseInt(val,10);
+  cart=cart.filter(function(x){return x.n!==name;});
+  if(!isNaN(num)&&num>0)cart.push({n:name,p:price,g:num});
+  draw();upd();
+}
 
 function renderCats(){
   var cb=document.getElementById('catBar');
@@ -87,10 +109,21 @@ function draw(){
   fl.forEach(function(x){if(!gr[x[2]])gr[x[2]]=[];gr[x[2]].push(x);});
   var h='';
   Object.keys(gr).forEach(function(k){
-    h+='<div class="shelf"><h3 class="stitle">'+k+'</h3><div class="grid">'+
-    gr[k].map(function(x){
-      return '<div class="card"><div class="ct">'+x[0]+'</div><div class="cf"><div class="pr">'+x[1]+' ₽ <span>/ 100 г</span></div><button type="button" class="abtn" onclick="add(\''+x[0]+'\','+x[1]+')">+ В заказ</button></div></div>';
-    }).join('')+'</div></div>';
+    h+='<div class="shelf"><h3 class="stitle">'+k+'</h3><div style="display:flex;flex-direction:column;gap:8px">';
+    h+=gr[k].map(function(x){
+      var g=getGrams(x[0]);
+      var sum=Math.round((x[1]/100)*g);
+      return '<div style="background:#fff;border:1px solid #f0e6dc;border-radius:14px;padding:12px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">'
+        +'<div><b>'+x[0]+'</b> <span style="color:#b81421;font-weight:800;margin-left:8px">'+x[1]+' ₽</span> <span style="color:#6c757d;font-size:.82rem">/ 100 г</span>'
+        +(g>0?'<span style="margin-left:10px;background:#fff0e5;color:#e56b00;padding:2px 8px;border-radius:8px;font-size:.82rem;font-weight:700">В заказе: '+g+' г (~'+sum+' ₽)</span>':'')
+        +'</div>'
+        +'<div style="display:inline-flex;align-items:center;gap:6px">'
+        +'<button type="button" class="qbtn" onclick="chgByName(\''+x[0]+'\','+x[1]+',-50)">-50 г</button>'
+        +'<input type="number" class="qinp" value="'+g+'" min="0" step="50" onchange="setByName(\''+x[0]+'\','+x[1]+',this.value)" title="Введите граммы">'
+        +'<button type="button" class="qbtn" onclick="chgByName(\''+x[0]+'\','+x[1]+',50)">+50 г</button>'
+        +'</div></div>';
+    }).join('');
+    h+='</div></div>';
   });
   sh.innerHTML=h||'<p style="text-align:center;color:var(--m)">Ничего не найдено</p>';
 }
@@ -98,21 +131,16 @@ renderCats();draw();
 var qi=document.getElementById('q');
 if(qi)qi.oninput=draw;
 
-var cart=[];
-function add(n,p){var f=cart.find(function(x){return x.n===n;});if(f){f.g+=50;}else{cart.push({n:n,p:p,g:100});}upd();}
-function chg(i,d){cart[i].g+=d;if(cart[i].g<=0)cart.splice(i,1);upd();}
-function setG(i,val){var num=parseInt(val,10);if(isNaN(num)||num<=0){cart.splice(i,1);}else{cart[i].g=num;}upd();}
-function del(i){cart.splice(i,1);upd();}
 function getTot(){var s=0;for(var i=0;i<cart.length;i++)s+=Math.round((cart[i].p/100)*cart[i].g);return s;}
 function fmtW(g){return g>=1000?(g/1000)+' кг ('+g+' г)':g+' г';}
 
 function upd(){
   var el=document.getElementById('ci'),s=getTot();
   if(!el)return;
-  if(!cart.length){el.innerHTML='Корзина пуста.';updPay();return;}
-  el.innerHTML=cart.map(function(x,i){
+  if(!cart.length){el.innerHTML='Корзина пуста. Выберите вес кнопками +50 г в списке выше.';updPay();return;}
+  el.innerHTML=cart.map(function(x){
     var sum=Math.round((x.p/100)*x.g);
-    return '<div class="citem"><div><b>'+x.n+'</b> — '+sum+' ₽ ('+fmtW(x.g)+')</div><div><button type="button" class="qbtn" onclick="chg('+i+',-50)">-50 г</button> <input type="number" class="qinp" value="'+x.g+'" min="1" step="50" onchange="setG('+i+',this.value)"> <button type="button" class="qbtn" onclick="chg('+i+',50)">+50 г</button> <button type="button" class="qbtn" onclick="del('+i+')">✕</button></div></div>';
+    return '<div class="citem"><div><b>'+x.n+'</b> — '+sum+' ₽ ('+fmtW(x.g)+')</div><div><button type="button" class="qbtn" onclick="chgByName(\''+x.n+'\','+x.p+',-50)">-50 г</button> <input type="number" class="qinp" value="'+x.g+'" min="0" step="50" onchange="setByName(\''+x.n+'\','+x.p+',this.value)"> <button type="button" class="qbtn" onclick="chgByName(\''+x.n+'\','+x.p+',50)">+50 г</button></div></div>';
   }).join('')+'<div style="margin-top:8px;font-weight:800;color:var(--pd)">Итого: ~'+s+' ₽</div>';
   updPay();
 }
@@ -156,12 +184,3 @@ function loadR(){
   }).join('');
 }
 var rf=document.getElementById('rf');
-if(rf){
-  rf.onsubmit=function(e){
-    e.preventDefault();
-    var a=JSON.parse(localStorage.getItem('vrn_r'))||defR.slice();
-    a.unshift({n:document.getElementById('rn').value.trim(),r:parseInt(document.getElementById('rr').value)||5,d:new Date().toLocaleDateString('ru-RU'),t:document.getElementById('rt').value.trim()});
-    localStorage.setItem('vrn_r',JSON.stringify(a));e.target.reset();renderUser();loadR();
-  };
-}
-loadR();
