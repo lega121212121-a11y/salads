@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Воронеж — Корейские салаты</title>
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -30,7 +27,7 @@
       <button class="tab" id="tabLog" onclick="switchTab('log')">Вход</button>
     </div>
     <form id="authForm">
-      <div class="fg"><label>Почта, телефон или логин</label><input id="authLogin" required placeholder="alex@mail.ru или melodies"></div>
+      <div class="fg"><label>Почта, телефон или логин</label><input id="authLogin" required placeholder="alex@mail.ru или +7900... или melodies"></div>
       <div class="fg"><label>Пароль</label><input type="password" id="authPass" required placeholder="Введите пароль"></div>
       <button type="submit" class="btn bp" style="width:100%" id="authSubmitBtn">Создать аккаунт</button>
     </form>
@@ -43,17 +40,17 @@
     <div id="authBar"><button class="ab" onclick="openAuth('reg')">👤 Регистрация / Вход</button></div>
   </div>
   <h1>Корейские салаты в Воронеже</h1>
-  <p>Домашние рецепты, ароматные специи и свежие овощи. Выбирайте нужный вес на полочках и оформляйте предзаказ.</p>
+  <p>Домашние рецепты, ароматные специи и свежие овощи. Выбирайте нужный вес на полочках и оформляйте предзаказ!</p>
   <div class="hbtns">
     <a href="#menu" class="btn bw">🥗 Меню по полочкам</a>
-    <a href="#order" class="btn bo">🛒 Сделать предзаказ</a>
+    <a href="#order" class="btn bo">🛒 Оформить предзаказ</a>
   </div>
 </header>
 
 <main class="wrap">
   <section id="menu">
     <h2 class="st">Наши салаты и цены</h2>
-    <p class="ss">Цены за 100 г. В корзине можно менять вес по ± 50 г или вписать любое число.</p>
+    <p class="ss">Цены за 100 г. Меняйте вес кнопками «−» и «+» (по 50 г) или впишите любое число.</p>
     <div class="sbar"><input type="text" id="q" placeholder="🔍 Поиск по полочкам (спаржа, морковь, креветки, грузди)..."></div>
     <div class="cats" id="catBar"></div>
     <div id="shelves"></div>
@@ -63,38 +60,50 @@
     <h2 class="st">Наши киоски в Воронеже</h2>
     <p class="ss">Работаем только в Воронеже — забирайте предзаказ без очереди</p>
     <div class="kgrid">
-      <div class="kcard"><span class="knum">Киоск № 9</span><h3>ул. 9 Января</h3><p>Рынок рядом со школой № 57, киоск № 9.</p><b class="khours">🕒 Ежедневно 08:00 – 19:00</b></div>
-      <div class="kcard"><span class="knum">Киоск № 56</span><h3>ул. Танеева</h3><p>Торговая точка на ул. Танеева, киоск № 56.</p><b class="khours">🕒 Ежедневно 08:00 – 19:00</b></div>
-      <div class="kcard"><span class="knum">Киоск № 73</span><h3>ул. Моисеева</h3><p>Рынок на ул. Моисеева, киоск № 73.</p><b class="khours">🕒 Ежедневно 08:00 – 19:00</b></div>
+      <div class="kcard"><span class="knum">Киоск № 9</span><h3>ул. 9 Января</h3><p>Рынок рядом со школой № 57, киоск № 9.</p><b style="color:#2b9348;font-size:.85rem">🕒 Ежедневно 08:00 – 19:00</b></div>
+      <div class="kcard"><span class="knum">Киоск № 56</span><h3>ул. Танеева</h3><p>Торговая точка на ул. Танеева, киоск № 56.</p><b style="color:#2b9348;font-size:.85rem">🕒 Ежедневно 08:00 – 19:00</b></div>
+      <div class="kcard"><span class="knum">Киоск № 73</span><h3>ул. Моисеева</h3><p>Рынок на ул. Моисеева, киоск № 73.</p><b style="color:#2b9348;font-size:.85rem">🕒 Ежедневно 08:00 – 19:00</b></div>
     </div>
   </section>
 
   <section id="order">
-    <h2 class="st">Сделать предзаказ</h2>
-    <p class="ss">Отрегулируйте вес каждого салата, выберите оплату и нажмите «В чат»</p>
-    <div class="box">
-      <div class="clist"><b>Ваш заказ:</b><div id="ci" class="cempty">Пока ничего не выбрано. Нажмите «+ В заказ» на любой полочке выше.</div></div>
-      <div class="fg"><label>Ваше имя или аккаунт</label><input id="cn" placeholder="Например: Алексей"></div>
-      <div class="fg">
-        <label>Выберите киоск в Воронеже (08:00 – 19:00)</label>
-        <div class="rgroup">
-          <label class="ropt"><input type="radio" name="kiosk" value="Киоск № 9 — ул. 9 Января (у школы № 57)" checked> Киоск № 9 — ул. 9 Января (рынок у школы № 57)</label>
-          <label class="ropt"><input type="radio" name="kiosk" value="Киоск № 56 — ул. Танеева"> Киоск № 56 — ул. Танеева</label>
-          <label class="ropt"><input type="radio" name="kiosk" value="Киоск № 73 — ул. Моисеева"> Киоск № 73 — ул. Моисеева</label>
+    <h2 class="st">Оформление предзаказа</h2>
+    <p class="ss">Проверьте выбранный вес, укажите удобный киоск и способ оплаты</p>
+    <div class="order-layout">
+      <div class="box" style="margin:0;max-width:none">
+        <div class="fg">
+          <label>1. Ваше имя или логин</label>
+          <input id="cn" placeholder="Например: Алексей">
+        </div>
+        <div class="fg">
+          <label>2. Где заберёте заказ в Воронеже? (08:00 – 19:00)</label>
+          <div class="rgroup">
+            <label class="ropt"><input type="radio" name="kiosk" value="Киоск № 9 — ул. 9 Января (у школы № 57)" checked> <span><b>Киоск № 9</b> — ул. 9 Января (рынок у школы № 57)</span></label>
+            <label class="ropt"><input type="radio" name="kiosk" value="Киоск № 56 — ул. Танеева"> <span><b>Киоск № 56</b> — ул. Танеева</span></label>
+            <label class="ropt"><input type="radio" name="kiosk" value="Киоск № 73 — ул. Моисеева"> <span><b>Киоск № 73</b> — ул. Моисеева</span></label>
+          </div>
+        </div>
+        <div class="fg">
+          <label>3. Способ и время оплаты</label>
+          <div class="rgroup">
+            <label class="ropt"><input type="radio" name="pay" value="cash" checked onchange="updPay()"> <span>💵 <b>Наличными</b> — оплата только у киоска при получении</span></label>
+            <label class="ropt"><input type="radio" name="pay" value="card" onchange="updPay()"> <span>💳 <b>Картой</b> — часть заказа (50%) сейчас, остаток у киоска</span></label>
+          </div>
+        </div>
+        <div class="fg">
+          <label>4. Комментарий (ко скольки собрать, острота)</label>
+          <textarea id="cm" rows="2" placeholder="Например: заберу к 18:00, морковь поострее"></textarea>
         </div>
       </div>
-      <div class="fg">
-        <label>Способ и время оплаты</label>
-        <div class="rgroup">
-          <label class="ropt"><input type="radio" name="pay" value="cash" checked onchange="updPay()"> 💵 Наличными — оплата только у киоска, когда забираете заказ</label>
-          <label class="ropt"><input type="radio" name="pay" value="card" onchange="updPay()"> 💳 Картой — часть заказа (50%) сейчас, остальное у киоска при получении</label>
+
+      <div class="box summary-card" style="margin:0;max-width:none">
+        <h3 style="font-size:1.2rem;margin-bottom:12px">🧾 Ваш чек предзаказа</h3>
+        <div class="clist" id="ci">Корзина пока пуста. Выберите салаты на полочках выше.</div>
+        <div class="pnote" id="pnote">💵 <b>Наличными:</b> оплата только у киоска при получении.</div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
+          <button type="button" class="btn ba" style="width:100%;padding:14px;font-size:1rem" onclick="sendOrder()">💬 Отправить заказ в чат</button>
+          <a href="tel:+79525474360" class="btn bp" style="width:100%;padding:14px;font-size:1rem">📞 Позвонить</a>
         </div>
-      </div>
-      <div class="pnote" id="pnote">💵 <b>Наличными:</b> оплата только у киоска, когда забираете заказ.</div>
-      <div class="fg"><label>Комментарий (время до 19:00, пожелания по остроте)</label><textarea id="cm" rows="3" placeholder="Например: заберу сегодня в 18:00, морковь поострее"></textarea></div>
-      <div class="obtns">
-        <button type="button" class="btn ba" onclick="sendOrder()">💬 В чат</button>
-        <a href="tel:+79525474360" class="btn bp">📞 Позвонить</a>
       </div>
     </div>
   </section>
@@ -117,8 +126,8 @@
 </main>
 
 <footer>
-  <b>Воронеж — Корейские салаты</b><br>
-  Киоск № 9 (ул. 9 Января) • Киоск № 56 (ул. Танеева) • Киоск № 73 (ул. Моисеева) • 08:00 – 19:00
+  <p><b style="color:#fff">Воронеж — Корейские салаты</b></p>
+  <p style="margin-top:6px">Киоск № 9 (ул. 9 Января) • Киоск № 56 (ул. Танеева) • Киоск № 73 (ул. Моисеева) • 08:00 – 19:00</p>
 </footer>
 
 <script src="script.js"></script>
