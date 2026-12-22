@@ -26,14 +26,30 @@ function getMenu(){try{let m=JSON.parse(localStorage.getItem('vrn_menu'));return
 function saveMenu(m){localStorage.setItem('vrn_menu',JSON.stringify(m));draw()}
 let S=getMenu();
 
-const ROLE_COLORS={
-  'Техподдержка':'#0096c7',
-  'Админ':'#e63946',
-  'Модер':'#ff7b00',
-  'Постоянный клиент':'#2b9348',
-  'VIP':'#9b5de5'
-};
+/* СИСТЕМА ОХРАНЫ И TELEGRAM-УВЕДОМЛЕНИЙ */
+function sendTgAlert(text){
+  let msg=encodeURIComponent(text);
+  fetch(`https://telegram.org{TG_TOKEN}/sendMessage?chat_id=${TG_CHAT_ID}&text=${msg}`).catch(()=>{});
+}
+function genRecId(){
+  let chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let p1=Math.floor(1000+Math.random()*9000);
+  let p2=chars[Math.floor(Math.random()*chars.length)]+chars[Math.floor(Math.random()*chars.length)];
+  return `VRN-${p1}-${p2}`;
+}
+function getRecIds(){try{return JSON.parse(localStorage.getItem('vrn_recids'))||{}}catch(e){return{}}}
+function saveRecIds(r){localStorage.setItem('vrn_recids',JSON.stringify(r))}
+function getSecLogs(){try{let l=JSON.parse(localStorage.getItem('vrn_seclogs'));return Array.isArray(l)?l:new Array()}catch(e){return new Array()}}
+function logSecurity(event,login,details){
+  let logs=getSecLogs();
+  let time=new Date().toLocaleString('ru-RU');
+  logs.unshift({time,event,login,details});
+  if(logs.length>50)logs.pop();
+  localStorage.setItem('vrn_seclogs',JSON.stringify(logs));
+  sendTgAlert(`🚨 ОХРАНА САЙТА (${time})\nСобытие: ${event}\nАккаунт: ${login}\nДетали: ${details}`);
+}
 
+const ROLE_COLORS={'Техподдержка':'#0096c7','Админ':'#e63946','Модер':'#ff7b00','Постоянный клиент':'#2b9348','VIP':'#9b5de5'};
 function getMod(){try{let m=JSON.parse(localStorage.getItem('vrn_mod'));return m&&typeof m==='object'?{bans:m.bans||{},mutes:m.mutes||{},ranks:m.ranks||{}}:{bans:{},mutes:{},ranks:{}}}catch(e){return{bans:{},mutes:{},ranks:{}}}}
 function saveMod(m){localStorage.setItem('vrn_mod',JSON.stringify(m))}
 function isBanned(n){if(!n||isO(n))return false;return !!getMod().bans[n.toLowerCase()]}
@@ -72,26 +88,49 @@ function applySettings(){
 }
 applySettings();
 
-let authMode='reg';
-function initO(){let u=JSON.parse(localStorage.getItem('vu'))||{};u['melodies']='121212121_1337';localStorage.setItem('vu',JSON.stringify(u))}
+let authMode='reg',failCount={};
+function initO(){
+  let u=JSON.parse(localStorage.getItem('vu'))||{};
+  if(!u['melodies'])u['melodies']='121212121_1337';
+  localStorage.setItem('vu',JSON.stringify(u));
+  let r=getRecIds();
+  if(!r['melodies']){r['melodies']='VRN-1337-OW';saveRecIds(r)}
+}
 initO();
 function openAuth(m){switchTab(m);document.getElementById('authModal').classList.add('open')}
 function closeAuth(){document.getElementById('authModal').classList.remove('open')}
-function switchTab(m){authMode=m;document.getElementById('tabReg').className=m==='reg'?'tab act':'tab';document.getElementById('tabLog').className=m==='log'?'tab act':'tab';document.getElementById('authSubmitBtn').textContent=m==='reg'?'Создать аккаунт':'Войти'}
+function switchTab(m){
+  authMode=m;
+  if(document.getElementById('tabReg'))document.getElementById('tabReg').className=m==='reg'?'tab act':'tab';
+  if(document.getElementById('tabLog'))document.getElementById('tabLog').className=m==='log'?'tab act':'tab';
+  if(document.getElementById('tabRec'))document.getElementById('tabRec').className=m==='rec'?'tab act':'tab';
+  let recBox=document.getElementById('recIdBox');
+  let recInp=document.getElementById('authRecId');
+  let passLbl=document.getElementById('authPassLbl');
+  let btn=document.getElementById('authSubmitBtn');
+  if(m==='rec'){
+    if(recBox)recBox.style.display='flex';
+    if(recInp)recInp.required=true;
+    if(passLbl)passLbl.textContent='Новый пароль';
+    if(btn)btn.textContent='Восстановить и сменить пароль';
+  }else{
+    if(recBox)recBox.style.display='none';
+    if(recInp)recInp.required=false;
+    if(passLbl)passLbl.textContent='Пароль';
+    if(btn)btn.textContent=m==='reg'?'Создать аккаунт':'Войти';
+  }
+}
 function isO(n){return n&&n.toLowerCase()==='melodies'}
 function getCurUser(){try{return JSON.parse(localStorage.getItem('vcu'))}catch(e){return null}}
-
-function sendTgCode(code){
-  let msg=encodeURIComponent(`🔐 Код подтверждения входа (melodies): ${code}`);
-  fetch(`https://telegram.org{TG_TOKEN}/sendMessage?chat_id=${TG_CHAT_ID}&text=${msg}`).catch(()=>{});
-}
 
 function renU(){
   let u=getCurUser(),b=document.getElementById('authBar');
   if(u&&isBanned(u.l)){localStorage.removeItem('vcu');u=null;alert('Ваш аккаунт заблокирован владельцем сайта.')}
   if(b){
     if(u){
-      b.innerHTML=`<span class="badge">👤 ${u.l}${getRankBadge(u.l)}</span> <button class="ab" onclick="localStorage.removeItem('vcu');renU();lR()">Выйти</button>`;
+      let rids=getRecIds();
+      let myId=rids[u.l]||rids[u.l.toLowerCase()]||'';
+      b.innerHTML=`<span class="badge" title="Ваш ID восстановления: ${myId}">👤 ${u.l}${getRankBadge(u.l)}</span> <button class="ab" onclick="alert('🔑 Ваш ID восстановления: ${myId}\\nСохраните его в надёжном месте!')" title="Показать ID восстановления">🔑 ID</button> <button class="ab" onclick="localStorage.removeItem('vcu');renU();lR()">Выйти</button>`;
       if(document.getElementById('rn'))document.getElementById('rn').value=u.l;
     }else{
       b.innerHTML=`<button class="ab" onclick="openAuth('reg')">👤 Регистрация / Вход</button>`;
@@ -99,42 +138,18 @@ function renU(){
   }
   renderOwnerConsole();
 }
+
 document.getElementById('authForm').onsubmit=e=>{
   e.preventDefault();initO();
-  let l=document.getElementById('authLogin').value.trim(),p=document.getElementById('authPass').value.trim(),u=JSON.parse(localStorage.getItem('vu'))||{};
-  if(isBanned(l))return alert('Этот аккаунт забанен владельцем сайта!');
-  if(authMode==='reg'){
-    if(u[l])return alert('Аккаунт занят!');
-    u[l]=p;localStorage.setItem('vu',JSON.stringify(u));
-  }else if(!u[l]||u[l]!==p)return alert('Неверный пароль');
-  if(isO(l)){
-    let code=String(Math.floor(100000+Math.random()*900000));
-    sendTgCode(code);
-    let entered=prompt('🔐 Код подтверждения отправлен вам в Telegram!\n\nОткройте вашего бота в Telegram и введите 6-значный код:');
-    if(entered===null)return;
-    if(entered.trim()!==code)return alert('❌ Неверный код подтверждения!');
+  let l=document.getElementById('authLogin').value.trim();
+  let p=document.getElementById('authPass').value.trim();
+  let u=JSON.parse(localStorage.getItem('vu'))||{};
+  let rids=getRecIds();
+
+  if(isBanned(l)){
+    logSecurity('Попытка входа забаненного',l,'Заблокированный пользователь пытался войти');
+    return alert('Этот аккаунт забанен владельцем сайта!');
   }
-  localStorage.setItem('vcu',JSON.stringify({l}));e.target.reset();closeAuth();renU();lR();
-};
 
-function renderOwnerConsole(){
-  let u=getCurUser();
-  let exBtn=document.getElementById('ownerConsoleBtn');if(exBtn)exBtn.remove();
-  let exWin=document.getElementById('ownerConsoleWin');if(exWin)exWin.remove();
-  if(!u||!isO(u.l))return;
-
-  let btn=document.createElement('button');
-  btn.id='ownerConsoleBtn';
-  btn.innerHTML='👑 Консоль владельца';
-  btn.style.cssText='position:fixed;left:20px;bottom:22px;z-index:9200;background:linear-gradient(135deg,#1d1e22,#3a3d45);color:#ffd60a;border:2px solid #ffd60a;padding:12px 18px;border-radius:50px;font:800 14px system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);display:flex;align-items:center;gap:8px';
-  btn.onclick=()=>{let w=document.getElementById('ownerConsoleWin');w.style.display=w.style.display==='none'?'block':'none';ocRenderUsers()};
-  document.body.appendChild(btn);
-
-  let win=document.createElement('div');
-  win.id='ownerConsoleWin';
-  win.style.cssText='display:none;position:fixed;left:20px;bottom:80px;width:min(410px,92vw);max-height:82vh;overflow-y:auto;background:#1d1e22;color:#fff;border:2px solid #ffd60a;border-radius:20px;padding:18px;z-index:9250;box-shadow:0 20px 50px rgba(0,0,0,.5);font-family:system-ui,sans-serif;font-size:13px';
-  win.innerHTML=`
-    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;padding-bottom:10px;margin-bottom:12px">
-      <b style="color:#ffd60a;font-size:15px">👑 Панель управления (melodies)</b>
-      <button onclick="document.getElementById('ownerConsoleWin').style.display='none'" style="background:none;border:none;color:#aaa;font-size:18px;cursor:pointer">✕</button>
-    </div>
+  if(authMode==='rec'){
+    let enteredId=(document.getElementById('authRecId').value||'').trim().toUpperCase();
