@@ -1,5 +1,7 @@
-const TG_WORKER_URL = 'https://workers.dev';
-const SUP = "https://max.ru";
+const SUP = "https://max.ru"; // Техподдержка и заказы (не трогаем)
+const BOT_USERNAME = "Koreinmellbot"; // Бот модерации, 2FA-кодов и кика
+const ADMIN_TG_ID = "7846686483";
+const TG_TOKEN =  9028044056:AAG5ef_BLj_b85ZP0ELZXIwO-VMh6Y7zCKM
 
 setTimeout(()=>{let i=document.getElementById('intro');if(i)i.classList.add('hide')},3500);
 
@@ -26,15 +28,95 @@ function getMenu(){try{let m=JSON.parse(localStorage.getItem('vrn_menu'));return
 function saveMenu(m){localStorage.setItem('vrn_menu',JSON.stringify(m));S=m;draw()}
 let S=getMenu();
 
-/* БЕЗОПАСНЫЕ TELEGRAM-УВЕДОМЛЕНИЯ ЧЕРЕЗ WORKER */
-function sendTgAlert(text){
-  if(!TG_WORKER_URL || TG_WORKER_URL.includes('ТВОЙ-ВОРКЕР')) return;
-  fetch(TG_WORKER_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text: text })
-  }).catch(()=>{});
+/* УПРАВЛЕНИЕ СЕССИЯМИ И ЗАЩИТА ОТ ВЗЛОМА */
+function getDeviceSessionId(){
+  let sid = sessionStorage.getItem('vrn_sid');
+  if(!sid){
+    sid = 'SES-' + Math.floor(100000 + Math.random() * 900000);
+    sessionStorage.setItem('vrn_sid', sid);
+  }
+  return sid;
 }
+function getKickMap(){try{return JSON.parse(localStorage.getItem('vrn_kicks'))||{}}catch(e){return{}}}
+function saveKickMap(k){localStorage.setItem('vrn_kicks',JSON.stringify(k))}
+
+/* ОТПРАВКА В БОТА + ID-ДОКАЗАТЕЛЬСТВО В КАЖДОМ СООБЩЕНИИ */
+function sendTgAlert(text, forceLogin){
+  let cur = getCurUser();
+  let login = forceLogin || (cur ? cur.l : 'Гость');
+  let rids = getRecIds();
+  let accId = (login !== 'Гость') ? (rids[login] || rids[login.toLowerCase()] || 'Не присвоен') : 'Без аккаунта';
+  let sid = getDeviceSessionId();
+
+  let fullText = `${text}\n\n🆔 Аккаунт: ${login}\n🔑 ID-доказательство: ${accId}\n📱 Сессия: ${sid}` +
+    (login !== 'Гость' ? `\n⚡ Выкинуть взломщика: /kick ${login}` : '');
+
+  if(TG_TOKEN && !TG_TOKEN.includes('ВСТАВЬ')){
+    let msg = encodeURIComponent(fullText);
+    fetch(`https://telegram.org{TG_TOKEN}/sendMessage?chat_id=${ADMIN_TG_ID}&text=${msg}`).catch(()=>{});
+  }
+  return fullText;
+}
+
+function openModBot(payload){
+  let url = `https://t.me{BOT_USERNAME}` + (payload ? `?start=${encodeURIComponent(payload)}` : '');
+  window.open(url, '_blank');
+}
+
+/* ПРИЁМ КОМАНД ИЗ БОТА (/kick логин, /kickall) ДЛЯ ВЫБРОСА ВЗЛОМЩИКОВ */
+async function pollBotCommands(){
+  if(!TG_TOKEN || TG_TOKEN.includes('ВСТАВЬ')) return;
+  try{
+    let lastUpd = parseInt(localStorage.getItem('vrn_tg_offset') || '0');
+    let res = await fetch(`https://telegram.org{TG_TOKEN}/getUpdates?offset=${lastUpd + 1}&timeout=1`);
+    let data = await res.json();
+    if(!data.ok || !Array.isArray(data.result)) return;
+
+    let kicks = getKickMap();
+    let changed = false;
+
+    for(let upd of data.result){
+      localStorage.setItem('vrn_tg_offset', String(upd.update_id));
+      let msg = upd.message;
+      if(!msg || String(msg.chat.id) !== String(ADMIN_TG_ID) || !msg.text) continue;
+
+      let txt = msg.text.trim();
+      if(txt.toLowerCase().startsWith('/kickall')){
+        kicks['*'] = Date.now();
+        changed = true;
+        sendTgAlert('🛡️ Команда /kickall выполнена: все активные сессии принудительно завершены!', 'Система');
+      } else if(txt.toLowerCase().startsWith('/kick ')){
+        let target = txt.slice(6).trim().toLowerCase();
+        if(target){
+          kicks[target] = Date.now();
+          changed = true;
+          sendTgAlert(`🛡️ Сессия аккаунта "${target}" принудительно завершена по команде /kick!`, target);
+        }
+      }
+    }
+
+    if(changed) saveKickMap(kicks);
+    checkCurrentSessionKick();
+  }catch(e){}
+}
+
+function checkCurrentSessionKick(){
+  let cur = getCurUser();
+  if(!cur) return;
+  let kicks = getKickMap();
+  let loginTime = cur.ts || 0;
+  let kickTime = Math.max(kicks['*'] || 0, kicks[cur.l.toLowerCase()] || 0);
+
+  if(kickTime > loginTime){
+    localStorage.removeItem('vcu');
+    sessionStorage.removeItem('vrn_sid');
+    renU();
+    lR();
+    alert('🚨 Ваша сессия была принудительно завершена через Telegram-бота безопасности! Выполните вход заново с кодом подтверждения.');
+  }
+}
+
+setInterval(pollBotCommands, 5000);
 
 function genRecId(){
   let chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -51,7 +133,7 @@ function logSecurity(event,login,details){
   logs.unshift({time,event,login,details});
   if(logs.length>50)logs.pop();
   localStorage.setItem('vrn_seclogs',JSON.stringify(logs));
-  sendTgAlert(`🚨 ОХРАНА САЙТА (${time})\nСобытие: ${event}\nАккаунт: ${login}\nДетали: ${details}`);
+  sendTgAlert(`🚨 ОХРАНА САЙТА (${time})\nСобытие: ${event}\nДетали: ${details}`, login);
 }
 
 const ROLE_COLORS={'Техподдержка':'#0096c7','Админ':'#e63946','Модер':'#ff7b00','Постоянный клиент':'#2b9348','VIP':'#9b5de5'};
@@ -94,67 +176,3 @@ function applySettings(){
 applySettings();
 
 let authMode='reg',failCount={};
-function initO(){
-  let u=JSON.parse(localStorage.getItem('vu'))||{};
-  if(!u['melodies'])u['melodies']='121212121_1337';
-  localStorage.setItem('vu',JSON.stringify(u));
-  let r=getRecIds();
-  if(!r['melodies']){r['melodies']='VRN-1337-OW';saveRecIds(r)}
-}
-initO();
-function openAuth(m){switchTab(m);document.getElementById('authModal').classList.add('open')}
-function closeAuth(){document.getElementById('authModal').classList.remove('open')}
-function switchTab(m){
-  authMode=m;
-  if(document.getElementById('tabReg'))document.getElementById('tabReg').className=m==='reg'?'tab act':'tab';
-  if(document.getElementById('tabLog'))document.getElementById('tabLog').className=m==='log'?'tab act':'tab';
-  if(document.getElementById('tabRec'))document.getElementById('tabRec').className=m==='rec'?'tab act':'tab';
-  let recBox=document.getElementById('recIdBox');
-  let recInp=document.getElementById('authRecId');
-  let passLbl=document.getElementById('authPassLbl');
-  let btn=document.getElementById('authSubmitBtn');
-  if(m==='rec'){
-    if(recBox)recBox.style.display='flex';
-    if(recInp)recInp.required=true;
-    if(passLbl)passLbl.textContent='Новый пароль';
-    if(btn)btn.textContent='Восстановить и сменить пароль';
-  }else{
-    if(recBox)recBox.style.display='none';
-    if(recInp)recInp.required=false;
-    if(passLbl)passLbl.textContent='Пароль';
-    if(btn)btn.textContent=m==='reg'?'Создать аккаунт':'Войти';
-  }
-}
-function isO(n){return n&&n.toLowerCase()==='melodies'}
-function getCurUser(){try{return JSON.parse(localStorage.getItem('vcu'))}catch(e){return null}}
-
-function renU(){
-  let u=getCurUser(),b=document.getElementById('authBar');
-  if(u&&isBanned(u.l)){localStorage.removeItem('vcu');u=null;alert('Ваш аккаунт заблокирован владельцем сайта.')}
-  if(b){
-    if(u){
-      let rids=getRecIds();
-      let myId=rids[u.l]||rids[u.l.toLowerCase()]||'';
-      b.innerHTML=`<span class="badge" title="Ваш ID восстановления: ${myId}">👤 ${u.l}${getRankBadge(u.l)}</span> <button class="ab" onclick="alert('🔑 Ваш ID восстановления: ${myId}\\nСохраните его в надёжном месте!')" title="Показать ID восстановления">🔑 ID</button> <button class="ab" onclick="localStorage.removeItem('vcu');renU();lR()">Выйти</button>`;
-      if(document.getElementById('rn'))document.getElementById('rn').value=u.l;
-    }else{
-      b.innerHTML=`<button class="ab" onclick="openAuth('reg')">👤 Регистрация / Вход</button>`;
-    }
-  }
-  renderOwnerConsole();
-}
-
-document.getElementById('authForm').onsubmit=e=>{
-  e.preventDefault();initO();
-  let l=document.getElementById('authLogin').value.trim();
-  let p=document.getElementById('authPass').value.trim();
-  let u=JSON.parse(localStorage.getItem('vu'))||{};
-  let rids=getRecIds();
-  let key=Object.keys(u).find(k=>k.toLowerCase()===l.toLowerCase())||l;
-
-  if(isBanned(l)){
-    logSecurity('Попытка входа забаненного',l,'Заблокированный пользователь пытался войти');
-    return alert('Этот аккаунт забанен владельцем сайта!');
-  }
-
-  if(authMode==='rec'){
