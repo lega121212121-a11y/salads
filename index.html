@@ -15,7 +15,9 @@
   <div class="isk">Нажмите в любое место экрана, чтобы пропустить</div>
 </div>
 
-<a href="https://max.ru" target="_blank" rel="noopener" class="fab" title="Техподдержка">💬</a>
+<a href="https://max.ru" target="_blank" rel="noopener" class="fab" title="Техподдержка">
+  <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/></svg>
+</a>
 
 <div class="modal" id="authModal">
   <div class="mcard">
@@ -49,7 +51,7 @@
   <section id="menu">
     <h2 class="st">Наши салаты и цены</h2>
     <p class="ss">Цены за 100 г. Меняйте вес кнопками «−» и «+» (по 50 г) или впишите любое число.</p>
-    <div class="sbar"><input type="text" id="q" placeholder="🔍 Поиск по полочкам..."></div>
+    <div class="sbar"><input type="text" id="q" placeholder="🔍 Поиск по полочкам (спаржа, морковь, креветки, грузди)..."></div>
     <div class="cats" id="catBar"></div>
     <div id="shelves"></div>
   </section>
@@ -69,32 +71,44 @@
     <p class="ss">Проверьте выбранный вес, укажите удобный киоск и способ оплаты</p>
     <div class="order-layout">
       <div class="box" style="margin:0;max-width:none">
-        <div class="fg"><label>1. Ваше имя или логин</label><input id="cn" placeholder="Например: Алексей"></div>
         <div class="fg">
-          <label>2. Где заберёте заказ? (08:00 – 19:00)</label>
-          <div class="rgroup">
-            <label class="ropt"><input type="radio" name="kiosk" value="Киоск № 9 — ул. 9 Января (у школы № 57)" checked> <span><b>Киоск № 9</b> — ул. 9 Января (у школы № 57)</span></label>
-            <label class="ropt"><input type="radio" name="kiosk" value="Киоск № 56 — ул. Танеева"> <span><b>Киоск № 56</b> — ул. Танеева</span></label>
-            <label class="ropt"><input type="radio" name="kiosk" value="Киоск № 73 — ул. Моисеева"> <span><b>Киоск № 73</b> — ул. Моисеева</span></label>
+          <label>1. Где заберёте заказ в Воронеже? (08:00 – 19:00)</label>
+          <button type="button" class="sel-btn" id="kioskBtn" onclick="toggleDrop('kioskList')">
+            <span>📍 Киоск № 9 — ул. 9 Января (у школы № 57)</span>
+            <span class="sel-tag">Выбрать ▾</span>
+          </button>
+          <div class="rgroup" id="kioskList" style="display:none;margin-top:8px">
+            <label class="ropt"><input type="radio" name="kiosk" value="Киоск № 9 — ул. 9 Января (у школы № 57)" checked onchange="pickKiosk(this)"> <span><b>Киоск № 9</b> — ул. 9 Января (рынок у школы № 57)</span></label>
+            <label class="ropt"><input type="radio" name="kiosk" value="Киоск № 56 — ул. Танеева" onchange="pickKiosk(this)"> <span><b>Киоск № 56</b> — ул. Танеева</span></label>
+            <label class="ropt"><input type="radio" name="kiosk" value="Киоск № 73 — ул. Моисеева" onchange="pickKiosk(this)"> <span><b>Киоск № 73</b> — ул. Моисеева</span></label>
           </div>
         </div>
+
         <div class="fg">
-          <label>3. Способ и время оплаты</label>
-          <div class="rgroup">
-            <label class="ropt"><input type="radio" name="pay" value="cash" checked onchange="updPay()"> <span>💵 <b>Наличными</b> — оплата только у киоска</span></label>
-            <label class="ropt"><input type="radio" name="pay" value="card" onchange="updPay()"> <span>💳 <b>Картой</b> — 50% сейчас, остаток у киоска</span></label>
+          <label>2. Способ и время оплаты</label>
+          <button type="button" class="sel-btn" id="payBtn" onclick="toggleDrop('payList')">
+            <span>💵 Наличными — оплата только у киоска</span>
+            <span class="sel-tag">Выбрать ▾</span>
+          </button>
+          <div class="rgroup" id="payList" style="display:none;margin-top:8px">
+            <label class="ropt"><input type="radio" name="pay" value="cash" checked onchange="pickPay(this)"> <span>💵 <b>Наличными</b> — оплата только у киоска при получении</span></label>
+            <label class="ropt"><input type="radio" name="pay" value="card" onchange="pickPay(this)"> <span>💳 <b>Картой</b> — часть заказа (50%) сейчас, остаток у киоска</span></label>
           </div>
         </div>
-        <div class="fg"><label>4. Комментарий</label><textarea id="cm" rows="2" placeholder="Например: заберу к 18:00"></textarea></div>
+
+        <div class="fg">
+          <label>3. Комментарий (ко скольки собрать, острота)</label>
+          <textarea id="cm" rows="2" placeholder="Например: заберу к 18:00, морковь поострее"></textarea>
+        </div>
       </div>
 
       <div class="box summary-card" style="margin:0;max-width:none">
         <h3 style="font-size:1.2rem;margin-bottom:12px">🧾 Ваш чек предзаказа</h3>
-        <div class="clist" id="ci">Корзина пока пуста.</div>
-        <div class="pnote" id="pnote">💵 <b>Наличными:</b> оплата только у киоска.</div>
+        <div class="clist" id="ci">Корзина пока пуста. Выберите салаты на полочках выше.</div>
+        <div class="pnote" id="pnote">💵 <b>Наличными:</b> оплата только у киоска при получении.</div>
         <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
-          <button type="button" class="btn ba" style="width:100%" onclick="sendOrder()">💬 Отправить заказ в чат</button>
-          <a href="tel:+79525474360" class="btn bp" style="width:100%">📞 Позвонить</a>
+          <button type="button" class="btn ba" style="width:100%;padding:14px;font-size:1rem" onclick="sendOrder()">💬 Отправить заказ в чат</button>
+          <a href="tel:+79525474360" class="btn bp" style="width:100%;padding:14px;font-size:1rem">📞 Позвонить</a>
         </div>
       </div>
     </div>
@@ -102,13 +116,14 @@
 
   <section id="reviews">
     <h2 class="st">Отзывы покупателей</h2>
+    <p class="ss">Оставьте комментарий о наших салатах и киосках в Воронеже</p>
     <div style="max-width:740px;margin:0 auto">
       <form class="box" id="rf">
         <div class="fgrid">
           <div class="fg"><label>Ваше имя</label><input id="rn" required placeholder="Как вас зовут?"></div>
-          <div class="fg"><label>Оценка (1-5)</label><input id="rr" type="number" min="1" max="5" value="5" required></div>
+          <div class="fg"><label>Оценка (от 1 до 5)</label><input id="rr" type="number" min="1" max="5" value="5" required></div>
         </div>
-        <div class="fg"><label>Ваш комментарий</label><textarea id="rt" rows="2" required placeholder="Напишите отзыв..."></textarea></div>
+        <div class="fg"><label>Ваш комментарий</label><textarea id="rt" rows="3" required placeholder="Напишите ваш отзыв..."></textarea></div>
         <button type="submit" class="btn bp">Оставить комментарий</button>
       </form>
       <div id="rl"></div>
@@ -116,7 +131,11 @@
   </section>
 </main>
 
-<footer><b>Воронеж — Корейские салаты</b><br>Киоск № 9 • Киоск № 56 • Киоск № 73 • 08:00 – 19:00</footer>
+<footer>
+  <p><b style="color:#fff">Воронеж — Корейские салаты</b></p>
+  <p style="margin-top:6px">Киоск № 9 (ул. 9 Января) • Киоск № 56 (ул. Танеева) • Киоск № 73 (ул. Моисеева) • 08:00 – 19:00</p>
+</footer>
+
 <script src="script.js"></script>
 </body>
 </html>
