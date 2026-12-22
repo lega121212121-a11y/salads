@@ -1,236 +1,225 @@
-const SUP = "https://max.ru";
-const BOT_USERNAME = "Koreinmellbot";
-const ADMIN_TG_ID = "7846686483";
-const TG_TOKEN = "9028044056:AAG5ef_BLj_b85ZP0ELZXIwO-VMh6Y7zCKM";
-
-setTimeout(function() {
-  var i = document.getElementById('intro');
-  if (i) i.classList.add('hide');
-}, 3500);
-
-var DEFAULT_S = [
-  ["Морковь", 70, "🥗 Классика и овощи"], ["Спаржа", 95, "🥗 Классика и овощи"], ["Фунчоза", 50, "🥗 Классика и овощи"],
-  ["Баклажаны вял.", 65, "🥗 Классика и овощи"], ["Баклажаны хе", 80, "🥗 Классика и овощи"], ["Баклажаны грибы", 100, "🥗 Классика и овощи"],
-  ["Кабачки", 100, "🥗 Классика и овощи"], ["Помидоры", 100, "🥗 Классика и овощи"], ["Огурцы битые", 100, "🥗 Классика и овощи"],
-  ["Цветная кап.", 120, "🥗 Классика и овощи"], ["Брокколи", 120, "🥗 Классика и овощи"], ["Кукуруза", 150, "🥗 Классика и овощи"],
-  ["Ким чи", 90, "🥗 Классика и овощи"], ["Витаминный", 70, "🥗 Классика и овощи"], ["Весенний", 80, "🥗 Классика и овощи"],
-  ["Провансаль", 80, "🥗 Классика и овощи"], ["Шафран", 70, "🥗 Классика и овощи"], ["Гурьевская", 70, "🥗 Классика и овощи"],
-  ["Лечо", 100, "🥗 Классика и овощи"], ["Дайкон", 90, "🥗 Классика и овощи"], ["Перец", 70, "🥗 Классика и овощи"],
-  ["Перец халапеньо", 100, "🥗 Классика и овощи"], ["Перец черри", 350, "🥗 Классика и овощи"], ["Мясо соевое", 70, "🥗 Классика и овощи"],
-  ["Голубцы", 70, "🥗 Классика и овощи"],
-  ["Грузди", 150, "🍄 Грибы"], ["Опята", 150, "🍄 Грибы"], ["Маслята", 150, "🍄 Грибы"], ["Шампиньоны", 150, "🍄 Грибы"], ["Кораллы", 150, "🍄 Грибы"],
-  ["Креветки", 350, "🦐 Морепродукты и рыба"], ["Креветка сурими", 200, "🦐 Морепродукты и рыба"], ["Кальмары", 250, "🦐 Морепродукты и рыба"],
-  ["Осьминожки", 350, "🦐 Морепродукты и рыба"], ["Гребешки", 150, "🦐 Морепродукты и рыба"], ["Рыба хе", 150, "🦐 Морепродукты и рыба"],
-  ["Сельдь", 150, "🦐 Морепродукты и рыба"], ["Морская", 70, "🦐 Морепродукты и рыба"], ["Морская витамин", 70, "🦐 Морепродукты и рыба"],
-  ["Чука", 150, "🦐 Морепродукты и рыба"],
-  ["Курица Хе", 200, "🥩 Мясные закуски"], ["Язык Хе", 200, "🥩 Мясные закуски"], ["Уши", 150, "🥩 Мясные закуски"], ["Рубец", 150, "🥩 Мясные закуски"],
-  ["Огурцы бочка", 35, "🥒 Бочковые соленья"], ["Помидоры бочка", 35, "🥒 Бочковые соленья"], ["Капуста кислая", 35, "🥒 Бочковые соленья"], ["Капуста сладкая", 35, "🥒 Бочковые соленья"]
-];
-
-function getTgBaseUrl() {
-  return ['https://', 'api.telegram.org', '/bot', TG_TOKEN].join('');
+  if (s) m.mutes[k] = true; else delete m.mutes[k];
+  saveMod(m); renderOwnerConsole(); lR();
 }
 
-function getMenu() {
-  try {
-    var m = JSON.parse(localStorage.getItem('vrn_menu'));
-    return (Array.isArray(m) && m.length) ? m : JSON.parse(JSON.stringify(DEFAULT_S));
-  } catch (e) {
-    return JSON.parse(JSON.stringify(DEFAULT_S));
+function applySettings() {
+  var snowOn = localStorage.getItem('vrn_snow') !== 'off';
+  var oldSnow = document.querySelector('.snow-layer');
+  if (oldSnow) oldSnow.remove();
+  var oldGar = document.querySelector('.xmas-garland');
+  if (oldGar) oldGar.remove();
+  if (snowOn) {
+    var h = document.querySelector('header');
+    if (h) {
+      var g = document.createElement('div');
+      g.className = 'xmas-garland';
+      g.innerHTML = '<span class="xmas-bulb"></span><span class="xmas-bulb"></span><span>🎄 С наступающим Новым годом! 🎄</span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>';
+      h.insertBefore(g, h.firstChild);
+    }
+    var l = document.createElement('div');
+    l.className = 'snow-layer';
+    document.body.appendChild(l);
+    var flakes = ['❄', '❅', '❆'];
+    for (var i = 0; i < 30; i++) {
+      var s = document.createElement('div');
+      s.className = 'snowflake';
+      s.textContent = flakes[i % 3];
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.fontSize = (11 + Math.random() * 12) + 'px';
+      s.style.opacity = '0.75';
+      s.style.animationDuration = (6 + Math.random() * 7) + 's';
+      s.style.animationDelay = (-Math.random() * 8) + 's';
+      l.appendChild(s);
+    }
+  }
+  var bannerTxt = localStorage.getItem('vrn_banner') || '';
+  var oldB = document.getElementById('ownerBanner');
+  if (oldB) oldB.remove();
+  if (bannerTxt) {
+    var b = document.createElement('div');
+    b.id = 'ownerBanner';
+    b.style.cssText = 'background:#ffd60a;color:#1d1e22;text-align:center;padding:10px 16px;font-weight:800;font-size:14px;position:relative;z-index:9100;box-shadow:0 4px 12px rgba(0,0,0,.1)';
+    b.textContent = '📢 ' + bannerTxt;
+    document.body.insertBefore(b, document.body.firstChild);
   }
 }
-function saveMenu(m) {
-  localStorage.setItem('vrn_menu', JSON.stringify(m));
-  S = m;
-  draw();
-}
-var S = getMenu();
+applySettings();
 
-function getDeviceSessionId() {
-  var sid = sessionStorage.getItem('vrn_sid');
-  if (!sid) {
-    sid = 'SES-' + Math.floor(100000 + Math.random() * 900000);
-    sessionStorage.setItem('vrn_sid', sid);
+var authMode = 'reg', failCount = {};
+function initO() {
+  var u = JSON.parse(localStorage.getItem('vu')) || {};
+  if (!u['melodies']) u['melodies'] = '121212121_1337';
+  localStorage.setItem('vu', JSON.stringify(u));
+  var r = getRecIds();
+  if (!r['melodies']) { r['melodies'] = 'VRN-1337-OW'; saveRecIds(r); }
+}
+initO();
+function openAuth(m) { switchTab(m); document.getElementById('authModal').classList.add('open'); }
+function closeAuth() { document.getElementById('authModal').classList.remove('open'); }
+function switchTab(m) {
+  authMode = m;
+  if (document.getElementById('tabReg')) document.getElementById('tabReg').className = m === 'reg' ? 'tab act' : 'tab';
+  if (document.getElementById('tabLog')) document.getElementById('tabLog').className = m === 'log' ? 'tab act' : 'tab';
+  if (document.getElementById('tabRec')) document.getElementById('tabRec').className = m === 'rec' ? 'tab act' : 'tab';
+  var recBox = document.getElementById('recIdBox');
+  var recInp = document.getElementById('authRecId');
+  var passLbl = document.getElementById('authPassLbl');
+  var btn = document.getElementById('authSubmitBtn');
+  if (m === 'rec') {
+    if (recBox) recBox.style.display = 'flex';
+    if (recInp) recInp.required = true;
+    if (passLbl) passLbl.textContent = 'Новый пароль';
+    if (btn) btn.textContent = 'Восстановить и сменить пароль';
+  } else {
+    if (recBox) recBox.style.display = 'none';
+    if (recInp) recInp.required = false;
+    if (passLbl) passLbl.textContent = 'Пароль';
+    if (btn) btn.textContent = m === 'reg' ? 'Создать аккаунт' : 'Войти';
   }
-  return sid;
 }
-function getKickMap() {
-  try { return JSON.parse(localStorage.getItem('vrn_kicks')) || {}; } catch (e) { return {}; }
-}
-function saveKickMap(k) {
-  localStorage.setItem('vrn_kicks', JSON.stringify(k));
-}
+function isO(n) { return n && n.toLowerCase() === 'melodies'; }
+function getCurUser() { try { return JSON.parse(localStorage.getItem('vcu')); } catch (e) { return null; } }
 
-function tgSendDirect(chatId, text) {
-  if (!TG_TOKEN || TG_TOKEN.indexOf('ВСТАВЬ') !== -1) return;
-  var msg = encodeURIComponent(text);
-  fetch(getTgBaseUrl() + '/sendMessage?chat_id=' + chatId + '&text=' + msg).catch(function() {});
+function kickUserNow(login) {
+  var kicks = getKickMap();
+  kicks[login.toLowerCase()] = Date.now();
+  saveKickMap(kicks);
+  sendTgAlert('⚡ Владелец принудительно выкинул аккаунт "' + login + '" из сессии!', login);
+  checkCurrentSessionKick();
+  alert('Пользователь ' + login + ' выкинут из аккаунта!');
 }
 
-function sendTgAlert(text, forceLogin) {
-  var cur = getCurUser();
-  var login = forceLogin || (cur ? cur.l : 'Гость');
-  var rids = getRecIds();
-  var accId = (login !== 'Гость') ? (rids[login] || rids[login.toLowerCase()] || 'Не присвоен') : 'Без аккаунта';
-  var sid = getDeviceSessionId();
-
-  var fullText = text + '\n\n🆔 Аккаунт: ' + login + '\n🔑 ID-доказательство: ' + accId + '\n📱 Сессия: ' + sid +
-    (login !== 'Гость' ? '\n⚡ Выкинуть взломщика: /kick ' + login : '');
-
-  tgSendDirect(ADMIN_TG_ID, fullText);
-  return fullText;
+function renU() {
+  var u = getCurUser(), b = document.getElementById('authBar');
+  if (u && isBanned(u.l)) { localStorage.removeItem('vcu'); u = null; alert('Ваш аккаунт заблокирован модерацией.'); }
+  if (b) {
+    if (u) {
+      var rids = getRecIds();
+      var myId = rids[u.l] || rids[u.l.toLowerCase()] || '';
+      b.innerHTML = '<span class="badge" title="Ваш ID доказательства: ' + myId + '">👤 ' + u.l + getRankBadge(u.l) + '</span> ' +
+        '<button class="ab" onclick="alert(\'🔑 Ваш ID аккаунта (доказательство владения): ' + myId + '\\nОбязательно сохраните его!\')">🔑 ID</button> ' +
+        '<button class="ab" onclick="openModBot(\'link_' + u.l + '_' + myId + '\')">🤖 Бот</button> ' +
+        '<button class="ab" onclick="localStorage.removeItem(\'vcu\');renU();lR()">Выйти</button>';
+      if (document.getElementById('rn')) document.getElementById('rn').value = u.l;
+    } else {
+      b.innerHTML = '<button class="ab" onclick="openAuth(\'reg\')">👤 Регистрация / Вход</button>';
+    }
+  }
+  renderOwnerConsole();
 }
 
-function openModBot(payload) {
-  var url = ['https://', 't.me/', BOT_USERNAME].join('') + (payload ? '?start=' + encodeURIComponent(payload) : '');
-  window.open(url, '_blank');
+function verify2FAAndLogin(loginKey) {
+  if (!TG_TOKEN || TG_TOKEN.indexOf('ВСТАВЬ') !== -1) {
+    localStorage.setItem('vcu', JSON.stringify({ l: loginKey, ts: Date.now() }));
+    closeAuth(); renU(); lR();
+    return;
+  }
+  var code = String(Math.floor(100000 + Math.random() * 900000));
+  sendTgAlert('🔐 КОД ПОДТВЕРЖДЕНИЯ ВХОДА: ' + code + '\n\nЕсли это входите НЕ ВЫ — отправьте боту команду:\n/kick ' + loginKey, loginKey);
+
+  setTimeout(function() {
+    var entered = prompt('🔐 В Telegram-бота @Koreinmellbot отправлен 6-значный код подтверждения входа.\nВведите код из сообщения бота:');
+    if (entered && entered.trim() === code) {
+      localStorage.setItem('vcu', JSON.stringify({ l: loginKey, ts: Date.now() }));
+      logSecurity('Успешный вход по 2FA-коду', loginKey, 'Вход подтверждён кодом из Telegram');
+      closeAuth(); renU(); lR();
+    } else {
+      logSecurity('Неверный 2FA-код при входе', loginKey, 'Попытка входа отклонена (введено: ' + (entered || 'отмена') + ')');
+      alert('❌ Неверный код подтверждения! Вход заблокирован.');
+    }
+  }, 200);
 }
 
-async function pollBotCommands() {
-  if (!TG_TOKEN || TG_TOKEN.indexOf('ВСТАВЬ') !== -1) return;
-  try {
-    var lastUpd = parseInt(localStorage.getItem('vrn_tg_offset') || '0', 10);
-    var res = await fetch(getTgBaseUrl() + '/getUpdates?offset=' + (lastUpd + 1) + '&timeout=1');
-    var data = await res.json();
-    if (!data.ok || !Array.isArray(data.result)) return;
+var authForm = document.getElementById('authForm');
+if (authForm) {
+  authForm.onsubmit = function(e) {
+    e.preventDefault(); initO();
+    var l = document.getElementById('authLogin').value.trim();
+    var p = document.getElementById('authPass').value.trim();
+    var u = JSON.parse(localStorage.getItem('vu')) || {};
+    var rids = getRecIds();
+    var key = Object.keys(u).find(function(k) { return k.toLowerCase() === l.toLowerCase(); }) || l;
 
-    var kicks = getKickMap();
-    var changed = false;
-
-    for (var j = 0; j < data.result.length; j++) {
-      var upd = data.result.item ? data.result.item(j) : data.result[j];
-      localStorage.setItem('vrn_tg_offset', String(upd.update_id));
-      var msg = upd.message;
-      if (!msg || !msg.text) continue;
-      var chatId = msg.chat.id;
-      var txt = msg.text.trim();
-
-      if (txt.toLowerCase().indexOf('/start') === 0) {
-        tgSendDirect(chatId,
-          '👋 Привет! Я бот модерации и защиты сайта «Воронеж — Корейские салаты».\n\n' +
-          '• При входе на сайт я присылаю сюда 6-значный код подтверждения.\n' +
-          '• Для восстановления аккаунта или апелляции напишите сюда свой логин и ID аккаунта (VRN-XXXX-XX) как доказательство владения.\n' +
-          '• Команды админа: /kick логин или /kickall'
-        );
-        if (String(chatId) !== String(ADMIN_TG_ID)) {
-          tgSendDirect(ADMIN_TG_ID, '🤖 Пользователь написал боту (' + chatId + '): ' + txt);
-        }
-        continue;
+    if (isBanned(l)) {
+      logSecurity('Попытка входа забаненного', l, 'Заблокированный пользователь пытался войти');
+      if (confirm('Ваш аккаунт заблокирован модерацией.\nОткрыть бота @Koreinmellbot для разбора (потребуется ваш ID аккаунта)?')) {
+        openModBot('ban_' + l);
       }
-
-      if (String(chatId) !== String(ADMIN_TG_ID)) {
-        tgSendDirect(ADMIN_TG_ID, '📩 Сообщение в боте от TG ID ' + chatId + ':\n' + txt + '\n\n(Проверьте ID аккаунта VRN-XXXX-XX как доказательство)');
-        tgSendDirect(chatId, '✅ Ваше обращение и указанный ID переданы администратору на проверку.');
-        continue;
-      }
-
-      if (txt.toLowerCase().indexOf('/kickall') === 0) {
-        kicks['*'] = Date.now();
-        changed = true;
-        tgSendDirect(ADMIN_TG_ID, '🛡️ Команда /kickall выполнена: все сессии завершены!');
-      } else if (txt.toLowerCase().indexOf('/kick ') === 0) {
-        var target = txt.slice(6).trim().toLowerCase();
-        if (target) {
-          kicks[target] = Date.now();
-          changed = true;
-          tgSendDirect(ADMIN_TG_ID, '🛡️ Аккаунт "' + target + '" выкинут из сессии по команде /kick!');
-        }
-      }
+      return;
     }
 
-    if (changed) saveKickMap(kicks);
-    checkCurrentSessionKick();
-  } catch (e) {}
+    if (authMode === 'rec') {
+      var enteredId = (document.getElementById('authRecId').value || '').trim().toUpperCase();
+      var realId = (rids[key] || rids[l.toLowerCase()] || '').toUpperCase();
+      if (!u[key] || !realId || enteredId !== realId) {
+        logSecurity('Запрос восстановления через бота', l, 'Введён ID: ' + (enteredId || 'не указан'));
+        if (confirm('Автоматически восстановить не удалось (неверный или забытый ID).\nОткрыть бота @Koreinmellbot для проверки и восстановления? Подготовьте ваш ID аккаунта (VRN-XXXX-XX) как доказательство.')) {
+          openModBot('rec_' + l + '_' + (enteredId || 'noid'));
+        }
+        return;
+      }
+      u[key] = p;
+      localStorage.setItem('vu', JSON.stringify(u));
+      logSecurity('Смена пароля по ID', key, 'Пароль изменён, запрошен код входа');
+      verify2FAAndLogin(key);
+      return;
+    }
+
+    if (authMode === 'reg') {
+      if (u[key]) return alert('Этот логин уже занят! Переключитесь на вкладку «Вход».');
+      var newId = genRecId();
+      u[l] = p;
+      rids[l] = newId;
+      localStorage.setItem('vu', JSON.stringify(u));
+      saveRecIds(rids);
+      localStorage.setItem('vcu', JSON.stringify({ l: l, ts: Date.now() }));
+      logSecurity('Новая регистрация', l, 'Выдан ID-доказательство: ' + newId);
+      closeAuth(); renU(); lR();
+      if (confirm('Аккаунт создан!\n🔑 Ваш ID аккаунта: ' + newId + '\n(Это главное доказательство владения при восстановлении).\n\nНажмите ОК, чтобы привязать аккаунт к боту @Koreinmellbot.')) {
+        openModBot('reg_' + l + '_' + newId);
+      }
+      return;
+    }
+
+    if (authMode === 'log') {
+      if (!u[key] || u[key] !== p) {
+        failCount[l] = (failCount[l] || 0) + 1;
+        if (failCount[l] >= 3 || isO(l)) {
+          logSecurity('Неудачный вход (подозрение на взлом)', l, 'Попытка #' + failCount[l]);
+        }
+        return alert('Неверный логин или пароль! Если забыли пароль — перейдите на вкладку «Восстановить».');
+      }
+      failCount[l] = 0;
+      verify2FAAndLogin(key);
+    }
+  };
 }
 
-function checkCurrentSessionKick() {
-  var cur = getCurUser();
-  if (!cur) return;
-  var kicks = getKickMap();
-  var loginTime = cur.ts || 0;
-  var kickTime = Math.max(kicks['*'] || 0, kicks[cur.l.toLowerCase()] || 0);
-
-  if (kickTime > loginTime) {
-    localStorage.removeItem('vcu');
-    sessionStorage.removeItem('vrn_sid');
-    renU();
-    lR();
-    alert('🚨 Ваша сессия была принудительно завершена через Telegram-бота безопасности! Выполните вход заново с кодом подтверждения.');
+/* МЕНЮ, ПОЛОЧКИ И КОРЗИНА */
+var cart = {}, activeCat = 'Все';
+function draw() {
+  var q = (document.getElementById('q') ? document.getElementById('q').value : '').trim().toLowerCase();
+  var cats = ['Все'];
+  for (var i = 0; i < S.length; i++) {
+    var row = S[i];
+    if (cats.indexOf(row[2]) === -1) cats.push(row[2]);
   }
-}
-
-setInterval(pollBotCommands, 5000);
-
-function genRecId() {
-  var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  var p1 = Math.floor(1000 + Math.random() * 9000);
-  var p2 = chars.charAt(Math.floor(Math.random() * chars.length)) + chars.charAt(Math.floor(Math.random() * chars.length));
-  return 'VRN-' + p1 + '-' + p2;
-}
-function getRecIds() {
-  try { return JSON.parse(localStorage.getItem('vrn_recids')) || {}; } catch (e) { return {}; }
-}
-function saveRecIds(r) {
-  localStorage.setItem('vrn_recids', JSON.stringify(r));
-}
-function getSecLogs() {
-  try { var l = JSON.parse(localStorage.getItem('vrn_seclogs')); return Array.isArray(l) ? l : new Array(); } catch (e) { return new Array(); }
-}
-function logSecurity(event, login, details) {
-  var logs = getSecLogs();
-  var time = new Date().toLocaleString('ru-RU');
-  logs.unshift({ time: time, event: event, login: login, details: details });
-  if (logs.length > 50) logs.pop();
-  localStorage.setItem('vrn_seclogs', JSON.stringify(logs));
-  sendTgAlert('🚨 ОХРАНА САЙТА (' + time + ')\nСобытие: ' + event + '\nДетали: ' + details, login);
-}
-
-var ROLE_COLORS = { 'Техподдержка': '#0096c7', 'Админ': '#e63946', 'Модер': '#ff7b00', 'Постоянный клиент': '#2b9348', 'VIP': '#9b5de5' };
-function getMod() {
-  try {
-    var m = JSON.parse(localStorage.getItem('vrn_mod'));
-    return (m && typeof m === 'object') ? { bans: m.bans || {}, mutes: m.mutes || {}, ranks: m.ranks || {} } : { bans: {}, mutes: {}, ranks: {} };
-  } catch (e) {
-    return { bans: {}, mutes: {}, ranks: {} };
+  var cb = document.getElementById('catBar');
+  if (cb) {
+    cb.innerHTML = cats.map(function(c) {
+      return '<button class="cbtn ' + (activeCat === c ? 'act' : '') + '" onclick="activeCat=\'' + c + '\';draw()">' + c + '</button>';
+    }).join('');
   }
-}
-function saveMod(m) {
-  localStorage.setItem('vrn_mod', JSON.stringify(m));
-}
-function isBanned(n) {
-  if (!n || isO(n)) return false;
-  return !!getMod().bans[n.toLowerCase()];
-}
-function isMuted(n) {
-  if (!n || isO(n)) return false;
-  return !!getMod().mutes[n.toLowerCase()];
-}
-function getRankBadge(n) {
-  if (!n) return '';
-  if (isO(n)) return ' <span class="otag">Владелец</span>';
-  var r = getMod().ranks[n.toLowerCase()];
-  if (!r) return '';
-  var title = typeof r === 'string' ? r : r.t;
-  var bg = ROLE_COLORS[title] || '#ff7b00';
-  return ' <span style="background:' + bg + ';color:#fff;font-weight:800;font-size:.7rem;padding:2px 8px;border-radius:50px;margin-left:4px;text-transform:uppercase">' + title + '</span>';
-}
-function setRank(n, t) {
-  if (!n) return;
-  var m = getMod(), k = n.toLowerCase();
-  if (t) m.ranks[k] = t; else delete m.ranks[k];
-  saveMod(m); renU(); lR();
-}
-function setBan(n, s) {
-  if (!n) return;
-  if (isO(n)) return alert('Нельзя забанить владельца!');
-  var m = getMod(), k = n.toLowerCase();
-  if (s) m.bans[k] = true; else delete m.bans[k];
-  saveMod(m);
-  var cur = getCurUser();
-  if (s && cur && cur.l.toLowerCase() === k) { localStorage.removeItem('vcu'); renU(); }
-  renderOwnerConsole(); lR();
-}
-function setMute(n, s) {
-  if (!n) return;
-  if (isO(n)) return alert('Нельзя замутить владельца!');
-  var m = getMod(), k = n.toLowerCase();
+  var sh = document.getElementById('shelves');
+  if (!sh) return;
+  var groups = {};
+  for (var idx = 0; idx < S.length; idx++) {
+    var r = S[idx];
+    var name = r[0], price = r[1], cat = r[2];
+    if (activeCat !== 'Все' && cat !== activeCat) continue;
+    if (q && name.toLowerCase().indexOf(q) === -1 && cat.toLowerCase().indexOf(q) === -1) continue;
+    if (!groups[cat]) groups[cat] = new Array();
+    groups[cat].push({ name: name, price: price, idx: idx });
+  }
+
+  var html = '';
