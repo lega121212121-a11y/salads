@@ -1,7 +1,7 @@
-const SUP = "https://max.ru"; // Техподдержка и заказы (не трогаем)
-const BOT_USERNAME = "Koreinmellbot"; // Бот модерации, 2FA-кодов и кика
+const SUP = "https://max.ru";
+const BOT_USERNAME = "Koreinmellbot";
 const ADMIN_TG_ID = "7846686483";
-const TG_TOKEN =  9028044056:AAG5ef_BLj_b85ZP0ELZXIwO-VMh6Y7zCKM
+const TG_TOKEN = "9028044056:AAG5ef_BLj_b85ZP0ELZXIwO-VMh6Y7zCKM";
 
 setTimeout(()=>{let i=document.getElementById('intro');if(i)i.classList.add('hide')},3500);
 
@@ -28,69 +28,87 @@ function getMenu(){try{let m=JSON.parse(localStorage.getItem('vrn_menu'));return
 function saveMenu(m){localStorage.setItem('vrn_menu',JSON.stringify(m));S=m;draw()}
 let S=getMenu();
 
-/* УПРАВЛЕНИЕ СЕССИЯМИ И ЗАЩИТА ОТ ВЗЛОМА */
 function getDeviceSessionId(){
-  let sid = sessionStorage.getItem('vrn_sid');
-  if(!sid){
-    sid = 'SES-' + Math.floor(100000 + Math.random() * 900000);
-    sessionStorage.setItem('vrn_sid', sid);
-  }
+  let sid=sessionStorage.getItem('vrn_sid');
+  if(!sid){sid='SES-'+Math.floor(100000+Math.random()*900000);sessionStorage.setItem('vrn_sid',sid)}
   return sid;
 }
 function getKickMap(){try{return JSON.parse(localStorage.getItem('vrn_kicks'))||{}}catch(e){return{}}}
 function saveKickMap(k){localStorage.setItem('vrn_kicks',JSON.stringify(k))}
 
-/* ОТПРАВКА В БОТА + ID-ДОКАЗАТЕЛЬСТВО В КАЖДОМ СООБЩЕНИИ */
+function tgSendDirect(chatId, text){
+  if(!TG_TOKEN || TG_TOKEN.includes('ВСТАВЬ')) return;
+  let msg=encodeURIComponent(text);
+  fetch(`https://telegram.org{TG_TOKEN}/sendMessage?chat_id=${chatId}&text=${msg}`).catch(()=>{});
+}
+
 function sendTgAlert(text, forceLogin){
-  let cur = getCurUser();
-  let login = forceLogin || (cur ? cur.l : 'Гость');
-  let rids = getRecIds();
-  let accId = (login !== 'Гость') ? (rids[login] || rids[login.toLowerCase()] || 'Не присвоен') : 'Без аккаунта';
-  let sid = getDeviceSessionId();
+  let cur=getCurUser();
+  let login=forceLogin||(cur?cur.l:'Гость');
+  let rids=getRecIds();
+  let accId=(login!=='Гость')?(rids[login]||rids[login.toLowerCase()]||'Не присвоен'):'Без аккаунта';
+  let sid=getDeviceSessionId();
 
-  let fullText = `${text}\n\n🆔 Аккаунт: ${login}\n🔑 ID-доказательство: ${accId}\n📱 Сессия: ${sid}` +
-    (login !== 'Гость' ? `\n⚡ Выкинуть взломщика: /kick ${login}` : '');
+  let fullText=`${text}\n\n🆔 Аккаунт: ${login}\n🔑 ID-доказательство: ${accId}\n📱 Сессия: ${sid}`+
+    (login!=='Гость'?`\n⚡ Выкинуть взломщика: /kick ${login}`:'');
 
-  if(TG_TOKEN && !TG_TOKEN.includes('ВСТАВЬ')){
-    let msg = encodeURIComponent(fullText);
-    fetch(`https://telegram.org{TG_TOKEN}/sendMessage?chat_id=${ADMIN_TG_ID}&text=${msg}`).catch(()=>{});
-  }
+  tgSendDirect(ADMIN_TG_ID, fullText);
   return fullText;
 }
 
 function openModBot(payload){
-  let url = `https://t.me{BOT_USERNAME}` + (payload ? `?start=${encodeURIComponent(payload)}` : '');
-  window.open(url, '_blank');
+  let url=`https://t.me{BOT_USERNAME}`+(payload?`?start=${encodeURIComponent(payload)}`:'');
+  window.open(url,'_blank');
 }
 
-/* ПРИЁМ КОМАНД ИЗ БОТА (/kick логин, /kickall) ДЛЯ ВЫБРОСА ВЗЛОМЩИКОВ */
+/* ПРИЁМ КОМАНД /start И /kick ИЗ TELEGRAM */
 async function pollBotCommands(){
   if(!TG_TOKEN || TG_TOKEN.includes('ВСТАВЬ')) return;
   try{
-    let lastUpd = parseInt(localStorage.getItem('vrn_tg_offset') || '0');
-    let res = await fetch(`https://telegram.org{TG_TOKEN}/getUpdates?offset=${lastUpd + 1}&timeout=1`);
-    let data = await res.json();
+    let lastUpd=parseInt(localStorage.getItem('vrn_tg_offset')||'0');
+    let res=await fetch(`https://telegram.org{TG_TOKEN}/getUpdates?offset=${lastUpd+1}&timeout=1`);
+    let data=await res.json();
     if(!data.ok || !Array.isArray(data.result)) return;
 
-    let kicks = getKickMap();
-    let changed = false;
+    let kicks=getKickMap();
+    let changed=false;
 
     for(let upd of data.result){
-      localStorage.setItem('vrn_tg_offset', String(upd.update_id));
-      let msg = upd.message;
-      if(!msg || String(msg.chat.id) !== String(ADMIN_TG_ID) || !msg.text) continue;
+      localStorage.setItem('vrn_tg_offset',String(upd.update_id));
+      let msg=upd.message;
+      if(!msg || !msg.text) continue;
+      let chatId=msg.chat.id;
+      let txt=msg.text.trim();
 
-      let txt = msg.text.trim();
+      if(txt.toLowerCase().startsWith('/start')){
+        tgSendDirect(chatId,
+          `👋 Привет! Я бот модерации и защиты сайта «Воронеж — Корейские салаты».\n\n`+
+          `• При входе на сайт я присылаю сюда 6-значный код подтверждения.\n`+
+          `• Для восстановления аккаунта или апелляции напишите сюда свой логин и ID аккаунта (VRN-XXXX-XX) как доказательство владения.\n`+
+          `• Команды админа: /kick логин или /kickall`
+        );
+        if(String(chatId)!==String(ADMIN_TG_ID)){
+          tgSendDirect(ADMIN_TG_ID, `🤖 Пользователь написал боту (${chatId}): ${txt}`);
+        }
+        continue;
+      }
+
+      if(String(chatId)!==String(ADMIN_TG_ID)){
+        tgSendDirect(ADMIN_TG_ID, `📩 Сообщение в боте от TG ID ${chatId}:\n${txt}\n\n(Проверьте ID аккаунта VRN-XXXX-XX как доказательство)`);
+        tgSendDirect(chatId, `✅ Ваше обращение и указанный ID переданы администратору на проверку.`);
+        continue;
+      }
+
       if(txt.toLowerCase().startsWith('/kickall')){
-        kicks['*'] = Date.now();
-        changed = true;
-        sendTgAlert('🛡️ Команда /kickall выполнена: все активные сессии принудительно завершены!', 'Система');
+        kicks['*']=Date.now();
+        changed=true;
+        tgSendDirect(ADMIN_TG_ID, '🛡️ Команда /kickall выполнена: все сессии завершены!');
       } else if(txt.toLowerCase().startsWith('/kick ')){
-        let target = txt.slice(6).trim().toLowerCase();
+        let target=txt.slice(6).trim().toLowerCase();
         if(target){
-          kicks[target] = Date.now();
-          changed = true;
-          sendTgAlert(`🛡️ Сессия аккаунта "${target}" принудительно завершена по команде /kick!`, target);
+          kicks[target]=Date.now();
+          changed=true;
+          tgSendDirect(ADMIN_TG_ID, `🛡️ Аккаунт "${target}" выкинут из сессии по команде /kick!`);
         }
       }
     }
@@ -101,13 +119,13 @@ async function pollBotCommands(){
 }
 
 function checkCurrentSessionKick(){
-  let cur = getCurUser();
+  let cur=getCurUser();
   if(!cur) return;
-  let kicks = getKickMap();
-  let loginTime = cur.ts || 0;
-  let kickTime = Math.max(kicks['*'] || 0, kicks[cur.l.toLowerCase()] || 0);
+  let kicks=getKickMap();
+  let loginTime=cur.ts||0;
+  let kickTime=Math.max(kicks['*']||0, kicks[cur.l.toLowerCase()]||0);
 
-  if(kickTime > loginTime){
+  if(kickTime>loginTime){
     localStorage.removeItem('vcu');
     sessionStorage.removeItem('vrn_sid');
     renU();
@@ -162,17 +180,3 @@ function applySettings(){
     let h=document.querySelector('header');
     if(h){let g=document.createElement('div');g.className='xmas-garland';g.innerHTML='<span class="xmas-bulb"></span><span class="xmas-bulb"></span><span>🎄 С наступающим Новым годом! 🎄</span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>';h.insertBefore(g,h.firstChild)}
     let l=document.createElement('div');l.className='snow-layer';document.body.appendChild(l);
-    for(let i=0;i<30;i++){let s=document.createElement('div');s.className='snowflake';s.textContent=['❄','❅','❆'][i%3];s.style.left=Math.random()*100+'vw';s.style.fontSize=(11+Math.random()*12)+'px';s.style.opacity='0.75';s.style.animationDuration=(6+Math.random()*7)+'s';s.style.animationDelay=(-Math.random()*8)+'s';l.appendChild(s)}
-  }
-  let bannerTxt=localStorage.getItem('vrn_banner')||'';
-  let oldB=document.getElementById('ownerBanner');if(oldB)oldB.remove();
-  if(bannerTxt){
-    let b=document.createElement('div');b.id='ownerBanner';
-    b.style.cssText='background:#ffd60a;color:#1d1e22;text-align:center;padding:10px 16px;font-weight:800;font-size:14px;position:relative;z-index:9100;box-shadow:0 4px 12px rgba(0,0,0,.1)';
-    b.textContent='📢 '+bannerTxt;
-    document.body.insertBefore(b,document.body.firstChild);
-  }
-}
-applySettings();
-
-let authMode='reg',failCount={};
