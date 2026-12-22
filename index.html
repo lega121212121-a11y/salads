@@ -10,14 +10,14 @@
 body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--t);line-height:1.5;overflow-x:hidden}
 #intro{position:fixed;inset:0;background:radial-gradient(circle,#3d0a0e,#090102);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;cursor:pointer;transition:.7s}
 #intro.hide{opacity:0;visibility:hidden;transform:scale(1.05);pointer-events:none}
-.ic{font-size:clamp(2.5rem,8vw,5rem);font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:16px;filter:blur(10px);opacity:0;animation:c1 1.2s forwards;text-shadow:0 0 30px rgba(255,123,0,.7)}
+.ic{font-size:clamp(2.5rem,8vw,5rem);font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:14px;filter:blur(10px);opacity:0;animation:c1 1.2s forwards;text-shadow:0 0 30px rgba(255,123,0,.7)}
 .is{font-size:clamp(1.35rem,4.5vw,2.6rem);font-weight:800;color:#ff9f1c;margin-top:10px;opacity:0;transform:translateY(20px);animation:c2 1s .5s forwards}
 .il{width:0;height:3px;background:linear-gradient(90deg,transparent,#ff7b00,#ffba08,#ff7b00,transparent);margin:20px auto;animation:c3 1s .8s forwards}
 .isk{position:absolute;bottom:34px;font-size:.9rem;color:rgba(255,255,255,.8);background:rgba(255,255,255,.1);padding:8px 18px;border-radius:50px}
 @keyframes c1{to{opacity:1;letter-spacing:5px;filter:blur(0)}}
 @keyframes c2{to{opacity:1;transform:translateY(0)}}
 @keyframes c3{to{width:min(300px,70vw)}}
-.fab{position:fixed;right:22px;bottom:22px;width:64px;height:64px;background:linear-gradient(135deg,#ff8800,#ff5500);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 8px 24px rgba(255,102,0,.55);z-index:9000;transition:.2s;animation:fabp 2s infinite}
+.fab{position:fixed;right:22px;bottom:22px;width:64px;height:64px;background:linear-gradient(135deg,#ff8800,#ff5500);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 8px 24px rgba(255,102,0,.55);z-index:9000;animation:fabp 2s infinite}
 .fab:hover{transform:scale(1.1)}
 .fab svg{width:30px;height:30px;fill:currentColor}
 @keyframes fabp{0%{box-shadow:0 0 0 0 rgba(255,115,0,.65)}70%{box-shadow:0 0 0 16px rgba(255,115,0,0)}100%{box-shadow:0 0 0 0 rgba(255,115,0,0)}}
@@ -75,6 +75,7 @@ footer{background:#1d1e22;color:rgba(255,255,255,.75);text-align:center;padding:
 </style>
 </head>
 <body>
+
 <div id="intro" onclick="this.classList.add('hide')">
   <div class="ic">Воронеж</div>
   <div class="is">корейские салаты</div>
@@ -131,7 +132,6 @@ footer{background:#1d1e22;color:rgba(255,255,255,.75);text-align:center;padding:
       <div class="kcard"><span class="knum">Киоск № 73</span><h3>ул. Моисеева</h3><p>Рынок на ул. Моисеева, киоск № 73.</p><b style="color:#2b9348;font-size:.85rem">🕒 Ежедневно 08:00 – 19:00</b></div>
     </div>
   </section>
-
   <section id="order">
     <h2 class="st">Сделать предзаказ</h2>
     <p class="ss">Выберите салаты, способ оплаты и киоск получения</p>
@@ -157,7 +157,7 @@ footer{background:#1d1e22;color:rgba(255,255,255,.75);text-align:center;padding:
       <div class="fg"><label>Комментарий (вес, время до 19:00, острота)</label><textarea id="cm" rows="3" placeholder="Например: 300 г спаржи и 200 г моркови, заберу к 18:00"></textarea></div>
       <div style="display:flex;flex-wrap:wrap;gap:12px">
         <button type="button" class="btn ba" onclick="sendOrder()">💬 Написать техподдержке</button>
-        <a href="tel:+79000000000" class="btn bp">📞 Позвонить для предзаказа</a>
+        <a href="tel:+79525474360" class="btn bp">📞 Позвонить: +7 952 547-43-60</a>
       </div>
     </div>
   </section>
@@ -182,7 +182,9 @@ footer{background:#1d1e22;color:rgba(255,255,255,.75);text-align:center;padding:
 <footer>
   <p><b style="color:#fff">Воронеж — Корейские салаты</b></p>
   <p style="margin-top:6px">Киоск № 9 (ул. 9 Января) • Киоск № 56 (ул. Танеева) • Киоск № 73 (ул. Моисеева) • 08:00 – 19:00</p>
+  <p style="margin-top:6px">Телефон для предзаказа: <a href="tel:+79525474360" style="color:#ff9f1c;text-decoration:none;font-weight:700">+7 952 547-43-60</a></p>
 </footer>
+
 <script>
 setTimeout(function(){document.getElementById('intro').classList.add('hide');},4500);
 var SUP="https://max.ru";
@@ -288,130 +290,6 @@ document.getElementById('rf').onsubmit=function(e){
   localStorage.setItem('vrn_r',JSON.stringify(a));e.target.reset();loadR();
 };
 loadR();
-</script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Воронеж — Корейские салаты</title>
-<style>
-</style>
-</head>
-<body>
-
-<div id="intro" onclick="this.classList.add('hide')">
-  <div class="ic">Воронеж</div>
-  <div class="is">корейские салаты</div>
-  <div class="il"></div>
-  <div class="isk">Нажмите в любое место экрана, чтобы пропустить</div>
-</div>
-
-<a href="https://max.ru" target="_blank" rel="noopener" class="fab" title="Техподдержка">
-  <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/></svg>
-</a>
-
-<div class="modal" id="authModal">
-  <div class="mcard">
-    <button class="mclose" onclick="closeAuth()">✕</button>
-    <div class="tabs">
-      <button class="tab act" id="tabReg" onclick="switchTab('reg')">Регистрация</button>
-      <button class="tab" id="tabLog" onclick="switchTab('log')">Вход</button>
-    </div>
-    <form id="authForm">
-      <div class="fg"><label>Почта, телефон или имя аккаунта</label><input id="authLogin" required placeholder="alex@mail.ru или +7900... или Alex"></div>
-      <div class="fg"><label>Пароль</label><input type="password" id="authPass" required placeholder="Введите пароль"></div>
-      <button type="submit" class="btn bp" style="width:100%" id="authSubmitBtn">Создать аккаунт</button>
-    </form>
-  </div>
-</div>
-
-<header>
-  <div class="topbar">
-    <div class="badge">📍 Только в Воронеже • Свежее каждый день</div>
-    <div id="authBar"><button class="ab" onclick="openAuth('reg')">👤 Регистрация / Вход</button></div>
-  </div>
-  <h1>Корейские салаты в Воронеже</h1>
-  <p>Домашние рецепты, ароматные специи и свежие овощи. Смотрите цены и оформляйте предзаказ в удобный киоск!</p>
-  <div class="hbtns">
-    <a href="#menu" class="btn bw">🥗 Меню и цены (48 позиций)</a>
-    <a href="#order" class="btn bo">🛒 Сделать предзаказ</a>
-  </div>
-</header>
-
-<main class="wrap">
-  <section id="menu">
-    <h2 class="st">Наши салаты и цены</h2>
-    <p class="ss">Цены указаны за 100 грамм. Нажмите «+ В заказ», чтобы собрать корзину.</p>
-    <div class="sbar"><input type="text" id="q" placeholder="Поиск (спаржа, морковь, креветки, грузди, хе)..."></div>
-    <div class="grid" id="mg"></div>
-  </section>
-
-  <section id="kiosks">
-    <h2 class="st">Наши киоски в Воронеже</h2>
-    <p class="ss">Работаем только в Воронеже — забирайте предзаказ без очереди</p>
-    <div class="kgrid">
-      <div class="kcard"><span class="knum">Киоск № 9</span><h3>ул. 9 Января</h3><p>Рынок рядом со школой № 57, киоск № 9.</p><b style="color:#2b9348;font-size:.85rem">🕒 Ежедневно 08:00 – 19:00</b></div>
-      <div class="kcard"><span class="knum">Киоск № 56</span><h3>ул. Танеева</h3><p>Торговая точка на ул. Танеева, киоск № 56.</p><b style="color:#2b9348;font-size:.85rem">🕒 Ежедневно 08:00 – 19:00</b></div>
-      <div class="kcard"><span class="knum">Киоск № 73</span><h3>ул. Моисеева</h3><p>Рынок на ул. Моисеева, киоск № 73.</p><b style="color:#2b9348;font-size:.85rem">🕒 Ежедневно 08:00 – 19:00</b></div>
-    </div>
-  </section>
-
-  <section id="order">
-    <h2 class="st">Сделать предзаказ</h2>
-    <p class="ss">Выберите салаты, способ оплаты и киоск получения</p>
-    <div class="box">
-      <div class="clist"><b>Выбранные салаты:</b><div id="ci" style="margin-top:6px;color:var(--m)">Пока ничего не выбрано.</div></div>
-      <div class="fg"><label>Ваше имя или аккаунт</label><input id="cn" placeholder="Например: Алексей"></div>
-      <div class="fg">
-        <label>Выберите киоск в Воронеже (08:00 – 19:00)</label>
-        <div class="rgroup">
-          <label class="ropt"><input type="radio" name="kiosk" value="Киоск № 9 — ул. 9 Января (у школы № 57)" checked> Киоск № 9 — ул. 9 Января (рынок у школы № 57)</label>
-          <label class="ropt"><input type="radio" name="kiosk" value="Киоск № 56 — ул. Танеева"> Киоск № 56 — ул. Танеева</label>
-          <label class="ropt"><input type="radio" name="kiosk" value="Киоск № 73 — ул. Моисеева"> Киоск № 73 — ул. Моисеева</label>
-        </div>
-      </div>
-      <div class="fg">
-        <label>Способ и время оплаты</label>
-        <div class="rgroup">
-          <label class="ropt"><input type="radio" name="pay" value="cash" checked onchange="updPay()"> 💵 Наличными — оплата только у киоска, когда забираете заказ</label>
-          <label class="ropt"><input type="radio" name="pay" value="card" onchange="updPay()"> 💳 Картой — часть заказа (50%) сейчас, остальное у киоска при получении</label>
-        </div>
-      </div>
-      <div class="pnote" id="pnote">💵 <b>Наличными:</b> оплата только у киоска, когда забираете заказ.</div>
-      <div class="fg"><label>Комментарий (вес, время до 19:00, острота)</label><textarea id="cm" rows="3" placeholder="Например: 300 г спаржи и 200 г моркови, заберу к 18:00"></textarea></div>
-      <div style="display:flex;flex-wrap:wrap;gap:12px">
-        <button type="button" class="btn ba" onclick="sendOrder()">💬 Написать техподдержке</button>
-        <a href="tel:+79000000000" class="btn bp">📞 Позвонить для предзаказа</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="reviews">
-    <h2 class="st">Отзывы покупателей</h2>
-    <p class="ss">Оставьте комментарий о наших салатах и киосках в Воронеже</p>
-    <div style="max-width:740px;margin:0 auto">
-      <form class="box" id="rf">
-        <div class="fgrid">
-          <div class="fg"><label>Ваше имя</label><input id="rn" required placeholder="Как вас зовут?"></div>
-          <div class="fg"><label>Оценка (от 1 до 5)</label><input id="rr" type="number" min="1" max="5" value="5" required></div>
-        </div>
-        <div class="fg"><label>Ваш комментарий</label><textarea id="rt" rows="3" required placeholder="Напишите ваш отзыв..."></textarea></div>
-        <button type="submit" class="btn bp">Оставить комментарий</button>
-      </form>
-      <div id="rl"></div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <p><b style="color:#fff">Воронеж — Корейские салаты</b></p>
-  <p style="margin-top:6px">Киоск № 9 (ул. 9 Января) • Киоск № 56 (ул. Танеева) • Киоск № 73 (ул. Моисеева) • 08:00 – 19:00</p>
-</footer>
-
-<script>
 </script>
 </body>
 </html>
